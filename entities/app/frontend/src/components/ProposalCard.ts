@@ -1,23 +1,8 @@
 // Card for a single entity proposal in the review view
 
 import { patchDecision } from '../api';
+import { hebrewToSlug } from '../translit';
 import type { Proposal } from '../types';
-
-const HE_MAP: Record<string, string> = {
-  'א':'a','ב':'b','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח':'ch','ט':'t',
-  'י':'y','כ':'k','ך':'k','ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s',
-  'ע':'a','פ':'p','ף':'f','צ':'tz','ץ':'tz','ק':'k','ר':'r','ש':'sh','ת':'t',
-};
-
-function hebrewToSlug(he: string): string {
-  const s = he.replace(/[\u0591-\u05C7]/g, '');
-  let out = '';
-  for (const c of s) {
-    if (HE_MAP[c]) out += HE_MAP[c];
-    else if (c === ' ' || c === '-') out += '-';
-  }
-  return out.replace(/-+/g, '-').replace(/(.)\1+/g, '$1$1').replace(/^-|-$/g, '').toLowerCase();
-}
 
 const TYPES: Record<string, string[]> = {
   person: ['tanna', 'amora', 'biblical', 'named-layperson', 'collective'],

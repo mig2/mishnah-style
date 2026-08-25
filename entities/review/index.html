@@ -40,7 +40,7 @@ button.on{background:#2a5a8a;color:#fff;border-color:#2a5a8a;}
   <div id="proposals"></div>
   <div id="ambiguous"></div>
 </main>
-<button id="export">Export decisions.json</button>
+<button id="export">Export decisions</button>
 
 <script>
 const TYPES = {
@@ -49,10 +49,12 @@ const TYPES = {
   plant:  ["species","genus_or_group","folk_category","product","plant_part"],
 };
 let DATA = null;
+let loadedFilename = "proposals.json";
 const decisions = { accept: {}, reject: {}, rules: {} }; // keyed for idempotent toggling
 
 document.getElementById("file").addEventListener("change", e => {
   const f = e.target.files[0]; if (!f) return;
+  loadedFilename = f.name;
   const r = new FileReader();
   r.onload = () => { DATA = JSON.parse(r.result); render(); };
   r.readAsText(f);
@@ -67,24 +69,115 @@ function render(){
 
   const box = document.getElementById("proposals");
   box.innerHTML = "<h2>New entities</h2>";
-  // Simple Hebrew-to-slug transliteration
-  const HE_MAP = {
-    'א':'a','ב':'b','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח':'ch','ט':'t',
-    'י':'y','כ':'k','ך':'k','ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s',
-    'ע':'a','פ':'p','ף':'f','צ':'tz','ץ':'tz','ק':'k','ר':'r','ש':'sh','ת':'t',
+  // Hebrew -> slug transliteration.
+  // NOTE: mirror of entities/app/frontend/src/translit.ts — keep the two in sync.
+  const SHEVA='ְ', HSEGOL='ֱ', HPATAH='ֲ', HQAMATS='ֳ',
+        HIRIQ='ִ', TSERE='ֵ', SEGOL='ֶ', PATAH='ַ',
+        QAMATS='ָ', HOLAM='ֹ', HOLAM_VAV='ֺ', QUBUTS='ֻ',
+        DAGESH='ּ', SIN_DOT='ׂ';
+  const VOWEL = {
+    [HIRIQ]:'i', [TSERE]:'e', [SEGOL]:'e', [PATAH]:'a', [QAMATS]:'a',
+    [HOLAM]:'o', [HOLAM_VAV]:'o', [QUBUTS]:'u',
+    [HSEGOL]:'e', [HPATAH]:'a', [HQAMATS]:'o',
   };
-  function hebrewToSlug(he) {
-    // Strip nikkud
-    let s = he.replace(/[\u0591-\u05C7]/g, "");
-    // Transliterate
-    let out = "";
-    for (const c of s) {
-      if (HE_MAP[c]) out += HE_MAP[c];
-      else if (c === " " || c === "-") out += "-";
-      // skip other chars (quotes, etc.)
+  const MARKS = /[֑-׏]/;
+  const FINAL = {'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+  const MARKS_G = /[֑-׏]/g;
+  const TITLES = { 'רבי':'rabbi', 'רבן':'rabban', 'רב':'rav' };
+  const NAME_OVERRIDES = {
+    "בֵּית שַׁמַּאי": "beit-shammai",
+    "בֵּית הִלֵּל": "beit-hillel",
+    "אַבָּא שָׁאוּל": "abba-shaul",
+    "משֶׁה": "moshe",
+    "יהוּדָה": "yehuda",
+    "גָּפֶן": "gefen",
+    "זֵיתָיו": "zeitav",
+    "עקיבא": "akiva",
+  };
+  function consonant(letter, marks, initial) {
+    const dag = marks.includes(DAGESH) || (initial && 'בכפ'.includes(letter));
+    switch (letter) {
+      case 'א': return ''; case 'ע': return '';
+      case 'ב': return dag ? 'b' : 'v';
+      case 'כ': return dag ? 'k' : 'kh';
+      case 'פ': return dag ? 'p' : 'f';
+      case 'ש': return marks.includes(SIN_DOT) ? 's' : 'sh';
+      case 'ג': return 'g'; case 'ד': return 'd'; case 'ה': return 'h';
+      case 'ו': return 'v'; case 'ז': return 'z'; case 'ח': return 'ch';
+      case 'ט': return 't'; case 'י': return 'y'; case 'ל': return 'l';
+      case 'מ': return 'm'; case 'נ': return 'n'; case 'ס': return 's';
+      case 'צ': return 'tz'; case 'ק': return 'k'; case 'ר': return 'r';
+      case 'ת': return 't';
+      default: return null;
     }
-    // Collapse doubles and trim
-    return out.replace(/-+/g,"-").replace(/(.)\1+/g,"$1$1").replace(/^-|-$/g,"").toLowerCase();
+  }
+  function units(word) {
+    const out = [];
+    for (const ch of word) {
+      if (MARKS.test(ch)) { if (out.length) out[out.length-1][1] += ch; }
+      else out.push([FINAL[ch] || ch, '']);
+    }
+    return out;
+  }
+  const GUTTURAL = 'אהחער';
+  function stripArticle(u) {
+    if (u.length < 2 || u[0][0] !== 'ה') return u;
+    const m = u[0][1], next = u[1];
+    const isArticle =
+      (m.includes(PATAH) && next[1].includes(DAGESH)) ||
+      ((m.includes(QAMATS) || m.includes(SEGOL)) && GUTTURAL.includes(next[0]));
+    return isArticle ? u.slice(1) : u;
+  }
+  function translitWord(word, head) {
+    const u = head ? stripArticle(units(word)) : units(word);
+    let out = '';
+    for (let i = 0; i < u.length; i++) {
+      const L = u[i][0], m = u[i][1];
+      const prev = u[i-1], next = u[i+1];
+      const isLast = i === u.length - 1;
+      if (L === 'ו' && i > 0) {
+        if (m.includes(HOLAM) || m.includes(HOLAM_VAV)) { out += 'o'; continue; }
+        if (m.includes(DAGESH) && !Object.keys(VOWEL).some(v => m.includes(v))) { out += 'u'; continue; }
+      }
+      if (L === 'י' && !m && prev &&
+          (prev[1].includes(HIRIQ) || prev[1].includes(TSERE) || prev[1].includes(SEGOL))) continue;
+      if (L === 'ה' && isLast && !m) continue;
+      if (L === 'י' && !m && isLast) {
+        const carrier = (prev && prev[0] === 'א' && !prev[1]) ? u[i-2] : prev;
+        if (carrier && carrier[1].includes(PATAH)) { out = out.replace(/a$/, '') + 'ai'; continue; }
+      }
+      if (isLast && (L === 'ח' || L === 'ע') && m.includes(PATAH)) {
+        out += 'a' + consonant(L, m, false); continue;
+      }
+      const c = consonant(L, m, i === 0);
+      if (c === null) continue;
+      out += c;
+      let v = '';
+      for (const k of Object.keys(VOWEL)) if (m.includes(k)) { v = VOWEL[k]; break; }
+      if (v) {
+        if ((m.includes(TSERE) || m.includes(SEGOL)) && next && next[0] === 'י' && !next[1]) v = 'ei';
+        out += v;
+      } else if (m.includes(SHEVA)) {
+        if (i === 0 || (prev && prev[1].includes(SHEVA))) out += 'e';
+      }
+    }
+    return out;
+  }
+  function splitTitle(raw) {
+    const words = raw.split(/\s+/).filter(Boolean);
+    if (words.length < 2) return { title: '', rest: raw };
+    const title = TITLES[words[0].replace(MARKS_G, '')];
+    return title ? { title: title, rest: words.slice(1).join(' ') } : { title: '', rest: raw };
+  }
+  function hebrewToSlug(he) {
+    if (!he) return '';
+    const raw = he.replace(/[־–—-]/g, ' ').trim();
+    if (NAME_OVERRIDES[raw]) return NAME_OVERRIDES[raw];
+    const st = splitTitle(raw);
+    const body = NAME_OVERRIDES[st.rest] !== undefined ? NAME_OVERRIDES[st.rest]
+      : st.rest.split(/\s+/).filter(Boolean).map((w, i) => translitWord(w, i === 0)).join('-');
+    return (st.title ? st.title + '-' + body : body)
+      .replace(/-+/g,'-').replace(/^-|-$/g,'').toLowerCase();
   }
 
   for (const [norm, p] of Object.entries(DATA.proposals||{})) {
@@ -151,7 +244,9 @@ function render(){
 document.getElementById("export").onclick = () => {
   const out = { accept:Object.values(decisions.accept), reject:Object.values(decisions.reject), rules:Object.values(decisions.rules) };
   const blob = new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
-  const a = el("a"); a.href=URL.createObjectURL(blob); a.download="decisions.json"; a.click();
+  // Derive decisions filename from proposals filename: proposals-brachot.json → decisions-brachot.json
+  const decisionsName = loadedFilename.replace(/^proposals/, "decisions");
+  const a = el("a"); a.href=URL.createObjectURL(blob); a.download=decisionsName; a.click();
 };
 </script>
 </body>
