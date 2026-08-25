@@ -61,9 +61,11 @@ class EnrichCase(unittest.TestCase):
                 self.assertEqual(canon, enr)
 
     def test_no_false_positive_when_form_absent(self):
-        # akiva is indexed for brachot 9:5 but the form isn't in that mishna -> no mark
+        # akiva is indexed for brachot 9:5 but the form isn't in that mishna -> no mark.
+        # Scoped to akiva on purpose: other people legitimately appear in brachot,
+        # so asserting "no person marks at all" breaks whenever an entity is added.
         page = self.read("brachot")
-        self.assertNotIn('class="ent ent-person"', page)
+        self.assertNotIn("people/akiva.html", page)
 
     def test_canonical_masechot_untouched(self):
         # the canonical files never gain entity markup
