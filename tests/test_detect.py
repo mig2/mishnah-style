@@ -68,9 +68,11 @@ class TestEngine(unittest.TestCase):
         self.assertEqual(self.R().resolve("רבי יהודה", "plant", "x 1:1")["status"], "new")
 
 
-def run(script, *args):
+def run(script, *args, timeout=120):
+    # Always bounded: a script that blocks on the network must fail the test,
+    # not deadlock the whole suite.
     return subprocess.run([sys.executable, str(SCRIPTS / script), *args],
-                          capture_output=True, text=True)
+                          capture_output=True, text=True, timeout=timeout)
 
 
 class TestDetectBold(unittest.TestCase):
@@ -101,10 +103,14 @@ class TestDetectBold(unittest.TestCase):
         apps = load_yaml(self.data / "people" / "akiva.yaml")["appearances"]["mishnah"]
         self.assertEqual(apps.count("makkot 1:10"), 1)
 
-    def test_llm_mode_not_implemented(self):
-        r = run("kb-detect.py", "--mode", "llm")
+    def test_llm_mode_rejects_unknown_backend(self):
+        # --mode llm is implemented (see 2c80bec). Use a bogus backend so this
+        # never reaches the network; omitting --backend defaults to claude-code
+        # and would launch a real sweep.
+        r = run("kb-detect.py", "--mode", "llm", "--backend", "no-such-backend",
+                "--masechet", "kinnim", timeout=60)
         self.assertNotEqual(r.returncode, 0)
-        self.assertIn("not implemented", (r.stdout + r.stderr).lower())
+        self.assertIn("unknown backend", (r.stdout + r.stderr).lower())
 
 
 class TestPromoteAndDelta(unittest.TestCase):
