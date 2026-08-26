@@ -209,7 +209,7 @@ def render_person(doc, reg):
     rel = doc.get("relationships") or {}
     parts = [f'<h1>{he(names.get("he"))}<span class="en">{esc(names.get("en"))}'
              f'<span class="tag">{esc(doc.get("type"))}</span>'
-             f'<span class="tag">{esc(doc.get("status"))}</span></span></h1>']
+             f'<span class="tag">{bilingual(doc.get("status"))}</span></span></h1>']
     meta = []
     if era.get("generation"):
         meta.append(f"Generation {esc(era['generation'])}")
@@ -239,7 +239,7 @@ def render_place(doc, reg):
     geo = doc.get("geo") or {}
     parts = [f'<h1>{he(names.get("he"))}<span class="en">{esc(names.get("en"))}'
              f'<span class="tag">{esc(doc.get("type"))}</span>'
-             f'<span class="tag">{esc(doc.get("status"))}</span></span></h1>']
+             f'<span class="tag">{bilingual(doc.get("status"))}</span></span></h1>']
     extra = []
     if names.get("classical"):
         extra.append("Classical: " + ", ".join(esc(c) for c in names["classical"]))
@@ -328,7 +328,7 @@ def render_plant(doc, reg):
     parts = [f'<h1><span class="keep">{he(term.get("he"))}</span>'
              f'<span class="en">{esc(term.get("en_common"))}'
              f'<span class="tag">{bilingual(tt) if tt else ""}</span>'
-             f'<span class="tag">{esc(doc.get("status"))}</span></span></h1>']
+             f'<span class="tag">{bilingual(doc.get("status"))}</span></span></h1>']
     if term.get("variants"):
         forms = ", ".join(he(v) for v in term["variants"])
         parts.append(f"<p class='meta'>{ui2('forms')}: <span class='keep'>{forms}</span></p>")

@@ -20,6 +20,16 @@ function navLink(label: string, hash: string): HTMLElement {
   return a;
 }
 
+// The rendered site is static HTML served by the backend, not an SPA route —
+// it opens in a new tab rather than going through the hash router.
+function externalLink(label: string, href: string): HTMLElement {
+  const a = el('a', undefined, label) as HTMLAnchorElement;
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  return a;
+}
+
 export function Layout(content: HTMLElement): HTMLElement {
   const layout = el('div', 'layout');
 
@@ -35,6 +45,7 @@ export function Layout(content: HTMLElement): HTMLElement {
     navLink('Enrich', 'enrich'),
     el('hr'),
     navLink('Entities', 'entities'),
+    externalLink('Rendered site ↗', '/site/index.html'),
   );
 
   const main = el('div', 'content');

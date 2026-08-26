@@ -8,6 +8,9 @@ export default defineConfig({
     allowedHosts: ['matts-macbook-pro-2.tailb9f0ce.ts.net'],
     proxy: {
       '/api': 'http://localhost:8000',
+      // the rendered entity site and the masechot it links to
+      '/site': 'http://localhost:8000',
+      '/masechot': 'http://localhost:8000',
     },
   },
 });

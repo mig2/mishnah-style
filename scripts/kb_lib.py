@@ -286,6 +286,13 @@ ISRAEL_STATUS = {
     "unknown": ("unknown", "לא ידוע"),
 }
 
+ENTITY_STATUS = {
+    "stub": ("stub", "טיוטה"),
+    "enriched": ("enriched", "מועשר"),
+    "reviewed": ("reviewed", "נבדק"),
+    "confirmed": ("confirmed", "מאושר"),
+}
+
 EVIDENCE_GROUP = {
     "rabbinic": ("Rabbinic", "רבני"),
     "linguistic": ("Linguistic", "לשוני"),
@@ -295,7 +302,7 @@ EVIDENCE_GROUP = {
 # Every enum whose value may be printed, for a single lookup helper.
 _ENUMS = {}
 for _tbl in (CARD_CONFIDENCE, CLAIM_CONFIDENCE, TERM_TYPE, LIFE_FORM,
-             ISRAEL_STATUS, EVIDENCE_GROUP):
+             ISRAEL_STATUS, EVIDENCE_GROUP, ENTITY_STATUS):
     _ENUMS.update(_tbl)
 
 
