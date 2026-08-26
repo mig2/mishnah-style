@@ -110,10 +110,13 @@ Only `merge.py` writes to `masechot/`. Handles both patching existing mishnayot 
 ```bash
 python3 scripts/kb-card.py --slug chitah            # -> output/pdf/*.pdf
 python3 scripts/kb-card.py --slug chitah --verify   # + rasterise and check every page
+python3 scripts/kb-card.py --all --site             # -> entities/site/cards/ + manifest
 python3 scripts/kb-card.py --all --json
 ```
 
 Renders a researched plant entity into a bilingual A4 PDF — English pages first, Hebrew second — using headless Chrome so RTL, nikkud and embedded Latin binomials lay out correctly. `--verify` reopens the PDF, checks the page count and extractable text, rasterises every page and flags blank pages and missing glyphs; the rendered PNGs are left in `output/pdf/.render/<slug>/` so they can be inspected by eye, which the playbook requires and no automated check replaces.
+
+`--site` writes cards into `entities/site/cards/` and records a slug-keyed manifest; `kb-render.py` adds a download link to a plant page only when the manifest lists a card, so rendering before generating one leaves no dead links. Run order: `kb-build` → `kb-card --all --site` → `kb-render`.
 
 The generator refuses to emit a card when `identification.confidence` is `indeterminate`, or when no image carries both a creator and a licence. Research standards and the full quality checklist are in [docs/plant-identity-cards.md](docs/plant-identity-cards.md); `entities/data/plants/chitah.yaml` is the worked exemplar.
 

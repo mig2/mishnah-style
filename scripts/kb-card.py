@@ -621,6 +621,9 @@ def main():
     ap.add_argument("--all", action="store_true", help="every plant in the data dir")
     ap.add_argument("--data", default=str(ROOT / "entities" / "data"))
     ap.add_argument("--out", default=str(ROOT / "output" / "pdf"))
+    ap.add_argument("--site", action="store_true",
+                    help="write cards into entities/site/cards/ and record a manifest "
+                         "so kb-render.py can link them")
     ap.add_argument("--html-only", action="store_true", help="skip PDF generation")
     ap.add_argument("--verify", action="store_true", help="rasterise and check every page")
     ap.add_argument("--json", action="store_true", help="machine-readable summary")
@@ -633,10 +636,28 @@ def main():
     if not slugs:
         ap.error("give --slug SLUG or --all")
 
+    out_dir = Path(ROOT / "entities" / "site" / "cards") if args.site else Path(args.out)
     chrome = None if args.html_only else find_chrome()
-    results = [make_card(s, data_dir, args.out, chrome,
+    results = [make_card(s, data_dir, out_dir, chrome,
                          do_pdf=not args.html_only, do_verify=args.verify)
                for s in slugs]
+
+    if args.site:
+        # Manifest keyed by slug: kb-render links a card only when one exists,
+        # so a site rendered before any card is generated has no dead links.
+        manifest_path = out_dir / "index.json"
+        manifest = {}
+        if manifest_path.exists():
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                manifest = {}
+        for r in results:
+            if r.get("ok") and r.get("pdf"):
+                manifest[r["slug"]] = Path(r["pdf"]).name
+        manifest_path.parent.mkdir(parents=True, exist_ok=True)
+        manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2),
+                                 encoding="utf-8")
 
     if args.json:
         json.dump({"cards": results}, sys.stdout, ensure_ascii=False, indent=2)

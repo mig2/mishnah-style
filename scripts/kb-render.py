@@ -18,6 +18,7 @@ Requires: pyyaml.
 
 import argparse
 import html
+import json
 import sys
 from pathlib import Path
 
@@ -68,6 +69,23 @@ th { font-size:.8rem; color:var(--muted); text-transform:uppercase; letter-spaci
 .home a .n { display:block; font-size:2rem; color:var(--link); }
 footer { color:var(--muted); font-size:.8rem; border-top:1px solid var(--rule);
   margin-top:3rem; padding-top:1rem; }
+.alt { display:block; direction:rtl; text-align:right; color:var(--muted);
+  font-size:.9em; margin-top:.25rem; }
+.badge { display:inline-block; font-size:.72rem; font-weight:600; padding:.1rem .5rem;
+  border-radius:1rem; margin-left:.35rem; }
+.b-secure{background:#dfe8cf;color:#33471c;} .b-probable{background:#e8e5cf;color:#4a431c;}
+.b-disputed{background:#f0dfd0;color:#6b3a1c;} .b-indeterminate{background:#e4e4e4;color:#444;}
+.caveat { border-left:3px solid #b8c49a; padding:.5rem .75rem; margin:.75rem 0;
+  background:#fafbf5; font-size:.95rem; overflow:hidden; }
+.safety { border:1px solid #d8b89a; background:#fbf5ef; border-radius:.4rem;
+  padding:.75rem 1rem; margin:1rem 0; overflow:hidden; }
+.safety h3 { margin:.1rem 0 .4rem; font-size:.95rem; color:#7a4a20; }
+.unver { color:#8a5a2a; font-style:italic; font-size:.75rem; }
+figure.plant { margin:0 0 1rem 1.25rem; float:right; max-width:11rem; }
+figure.plant img { width:100%; max-height:15rem; object-fit:contain; border-radius:.3rem; }
+figure.plant figcaption { font-size:.72rem; color:var(--muted); line-height:1.35; margin-top:.35rem; }
+.cardlink { display:inline-block; border:1px solid var(--rule); border-radius:.4rem;
+  padding:.5rem .9rem; margin:.5rem 0; }
 """
 
 
@@ -150,7 +168,7 @@ def entity_link(reg, kind, slug):
 # per-entity pages (live at site/<folder>/<slug>.html -> masechot at ../../../)
 # --------------------------------------------------------------------------- #
 MASECHOT_FROM_ENTITY = "../../../"
-SITE_FROM_ENTITY = "../../"
+SITE_FROM_ENTITY = "../"          # entities/site/<kind>/x.html -> entities/site/
 
 
 def render_person(doc, reg):
@@ -217,6 +235,58 @@ def render_place(doc, reg):
     return "\n".join(parts)
 
 
+PLANT_SECTIONS = [
+    ("botany", "Botanical description",
+     [("habit", "Growth form"), ("life_form", "Life form"), ("roots", "Roots"),
+      ("stem", "Stem"), ("leaves", "Leaves"), ("flowers", "Flowers"),
+      ("fruit", "Fruit and seed"), ("size", "Size"), ("colour", "Colour"),
+      ("scent", "Scent"), ("distinguishing", "Distinguishing features")]),
+    ("phenology", "Life cycle and seasonality",
+     [("germination", "Germination"), ("vegetative", "Vegetative growth"),
+      ("flowering", "Flowering"), ("fruiting", "Fruiting"), ("harvest", "Harvest"),
+      ("dormancy", "Dormancy"), ("variation", "Regional variation")]),
+    ("ecology", "Geography and ecology",
+     [("native_range", "Native range"), ("distribution", "Modern distribution"),
+      ("israel_status", "Status in Israel"), ("israel_notes", "In the Land of Israel"),
+      ("habitat", "Habitat"), ("soil", "Soil"), ("moisture", "Moisture"),
+      ("elevation", "Elevation"), ("climate", "Climate"),
+      ("trade_routes", "Trade"), ("conservation", "Conservation")]),
+]
+
+
+def bilingual(node):
+    """English, with the Hebrew adaptation beneath it."""
+    if isinstance(node, str):
+        return esc(node.replace("_", " ").capitalize())
+    if not isinstance(node, dict):
+        return ""
+    en = esc((node.get("en") or "").strip())
+    heb = (node.get("he") or "").strip()
+    return en + (f'<span class="alt he">{esc(heb)}</span>' if heb else "")
+
+
+def prose_section(doc, key, heading, fields):
+    node = doc.get(key) or {}
+    rows = [f"<tr><th>{esc(label)}</th><td>{bilingual(node[f])}</td></tr>"
+            for f, label in fields if node.get(f)]
+    if not rows:
+        return ""
+    return f"<h2>{esc(heading)}</h2><table>" + "".join(rows) + "</table>"
+
+
+def plant_figure(doc):
+    for img in ((doc.get("media") or {}).get("images") or []):
+        if not (img.get("creator") and img.get("license")):
+            continue
+        cap = bilingual(img.get("caption") or {})
+        credit = ", ".join(x for x in (esc(img.get("creator")), esc(img.get("license")),
+                                       esc(img.get("repository"))) if x)
+        illus = "Illustrative species. " if img.get("illustrative") else ""
+        return (f'<figure class="plant"><img src="{esc(img.get("url"))}" alt="">'
+                f'<figcaption>{cap}<br>{illus}{credit}</figcaption></figure>')
+    return ""
+
+
 def render_plant(doc, reg):
     term = doc.get("term") or {}
     ident = doc.get("identification") or {}
@@ -228,10 +298,15 @@ def render_plant(doc, reg):
     if term.get("variants"):
         parts.append("<p class='meta'>Forms: " +
                      ", ".join(he(v) for v in term["variants"]) + "</p>")
+    parts.append(plant_figure(doc))
     parts.append("<h2>Identification</h2>")
     if ident.get("display_taxon"):
+        conf = ident.get("confidence")
+        badge = (f'<span class="badge b-{esc(conf)}">{esc(conf)}</span>' if conf else "")
         parts.append(f'<p class="meta">Displayed as <i>{esc(ident["display_taxon"])}</i> '
-                     f'({esc(ident.get("consensus","?"))})</p>')
+                     f'({esc(ident.get("consensus","?"))}){badge}</p>')
+    if ident.get("rank_caveat"):
+        parts.append(f'<div class="caveat">{bilingual(ident["rank_caveat"])}</div>')
     for i, c in enumerate(ident.get("candidates") or []):
         v = c.get("value") or {}
         val = f'<i>{esc(v.get("taxon"))}</i> <span class="src">{esc(v.get("rank"))}</span>'
@@ -250,6 +325,49 @@ def render_plant(doc, reg):
     if usage.get("halachic"):
         parts.append("<h2>Halachic categories</h2><p>" +
                      " ".join(f'<span class="tag">{esc(t)}</span>' for t in usage["halachic"]) + "</p>")
+    for key, heading, fields in PLANT_SECTIONS:
+        parts.append(prose_section(doc, key, heading, fields))
+
+    saf = doc.get("safety") or {}
+    if saf.get("warnings"):
+        items = "".join(f"<li>{bilingual(w)}</li>" for w in saf["warnings"])
+        parts.append(f'<div class="safety"><h3>Safety</h3><ul>{items}</ul></div>')
+
+    fm = doc.get("field_marks") or {}
+    if fm.get("features") or fm.get("lookalikes"):
+        parts.append("<h2>Field identification</h2>")
+        if fm.get("features"):
+            parts.append("<ul>" + "".join(f"<li>{bilingual(f)}</li>"
+                                          for f in fm["features"]) + "</ul>")
+        for lk in (fm.get("lookalikes") or []):
+            tx = f' — <i>{esc(lk["taxon"])}</i>' if lk.get("taxon") else ""
+            d = bilingual(lk.get("distinguish") or {})
+            parts.append(f'<div class="claim"><b>{esc(lk.get("name"))}</b>{tx}'
+                         f'{"<br>" + d if d else ""}</div>')
+
+    ev = doc.get("evidence") or {}
+    ev_rows = []
+    for group, label in (("rabbinic", "Rabbinic"), ("linguistic", "Linguistic"),
+                         ("historical_botany", "Historical botany")):
+        for c in (ev.get(group) or []):
+            v = c.get("value") or {}
+            if v.get("ref"):
+                body = f'{esc(v.get("work") or "")} {esc(v["ref"])}'
+                if v.get("quote_he"):
+                    body += f'<span class="alt he">{esc(v["quote_he"])}</span>'
+            else:
+                body = esc(v.get("claim") or c.get("asserted_by") or c.get("source") or "")
+            if c.get("confirmed") is False:
+                body += ' <span class="unver">[unverified]</span>'
+            ev_rows.append(f"<tr><th>{esc(label)}</th><td>{body}</td></tr>")
+    if ev_rows:
+        parts.append("<h2>Evidence</h2><table>" + "".join(ev_rows) + "</table>")
+
+    card = (reg.get("_cards") or {}).get(doc.get("slug"))
+    if card:
+        parts.append(f'<p><a class="cardlink" href="../cards/{esc(card)}">'
+                     f'Download identity card (PDF) ↓</a></p>')
+
     media = doc.get("media") or {}
     mlinks = [f'<a href="{esc(media[k])}">{lbl} ↗</a>'
               for k, lbl in (("photo", "Photo"), ("illustration", "Illustration")) if media.get(k)]
@@ -340,13 +458,24 @@ def render_home(reg):
             "entities knowledge base.</p><div class='home'>" + "".join(cells) + "</div>")
 
 
-def load_all(data_dir):
+def load_all(data_dir, out_root=None):
     reg = {"person": {}, "place": {}, "plant": {}}
     for folder, kind in KINDS.items():
         sub = Path(data_dir) / folder
         for path in sorted(sub.glob("*.yaml")):
             with open(path, encoding="utf-8") as f:
                 reg[kind][path.stem] = yaml.safe_load(f)
+    # Identity cards are produced separately by kb-card.py --site. Link them only
+    # when the manifest says one exists, so rendering before any card is generated
+    # leaves no dead links.
+    reg["_cards"] = {}
+    if out_root:
+        manifest = Path(out_root) / "cards" / "index.json"
+        if manifest.exists():
+            try:
+                reg["_cards"] = json.loads(manifest.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                pass
     return reg
 
 
@@ -356,7 +485,7 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "entities" / "site"))
     args = ap.parse_args()
 
-    reg = load_all(args.data)
+    reg = load_all(args.data, args.out)
     out = Path(args.out)
     written = 0
 
