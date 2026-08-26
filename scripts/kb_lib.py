@@ -193,3 +193,148 @@ def write_conflicts(conflicts, path):
                 f"{today()}\t{c['entity']}\t{c['field']}\tsource={c['source']}\t"
                 f"kept={c['kept']!r}\trejected={c['rejected']!r}\n"
             )
+
+
+# --------------------------------------------------------------------------- #
+# Bilingual display vocabulary
+#
+# Shared by kb-card.py (PDF) and kb-render.py (site) so the two views of the
+# same entity cannot drift apart. Each PLANT_SECTIONS entry is
+# (key, heading_en, heading_he, [(field, label_en, label_he), ...]).
+# --------------------------------------------------------------------------- #
+
+PLANT_SECTIONS = [
+    ("botany", "Botanical description", "תיאור בוטני", [
+        ("habit", "Growth form", "צורת גידול"),
+        ("life_form", "Life form", "צורת חיים"),
+        ("roots", "Roots", "שורשים"),
+        ("stem", "Stem", "גבעול"),
+        ("leaves", "Leaves", "עלים"),
+        ("flowers", "Flowers", "פרחים"),
+        ("fruit", "Fruit and seed", "פרי וזרע"),
+        ("size", "Size", "מידות"),
+        ("colour", "Colour", "צבע"),
+        ("scent", "Scent", "ריח"),
+        ("distinguishing", "Distinguishing features", "סימני היכר"),
+    ]),
+    ("phenology", "Life cycle and seasonality", "מחזור חיים ועונתיות", [
+        ("germination", "Germination", "נביטה"),
+        ("vegetative", "Vegetative growth", "צמיחה"),
+        ("flowering", "Flowering", "פריחה"),
+        ("fruiting", "Fruiting", "חנטה והבשלה"),
+        ("harvest", "Harvest", "קציר"),
+        ("dormancy", "Dormancy", "תרדמה"),
+        ("variation", "Regional variation", "שוני אזורי"),
+    ]),
+    ("ecology", "Geography and ecology", "גאוגרפיה ואקולוגיה", [
+        ("native_range", "Native range", "תפוצה טבעית"),
+        ("distribution", "Modern distribution", "תפוצה מודרנית"),
+        ("israel_status", "Status in Israel", "מעמד בארץ ישראל"),
+        ("israel_notes", "In the Land of Israel", "בארץ ישראל"),
+        ("habitat", "Habitat", "בית גידול"),
+        ("soil", "Soil", "קרקע"),
+        ("moisture", "Moisture", "לחות"),
+        ("elevation", "Elevation", "גובה"),
+        ("climate", "Climate", "אקלים"),
+        ("trade_routes", "Trade", "מסחר"),
+        ("conservation", "Conservation", "שימור"),
+    ]),
+]
+
+# Enum value -> (en, he). Printing the raw slug in a Hebrew view is a defect.
+CARD_CONFIDENCE = {
+    "secure": ("Secure", "ודאית"),
+    "probable": ("Probable", "מסתברת"),
+    "disputed": ("Disputed", "שנויה במחלוקת"),
+    "indeterminate": ("Indeterminate", "בלתי מוכרעת"),
+}
+
+CLAIM_CONFIDENCE = {
+    "accepted": ("accepted", "מקובל"),
+    "probable": ("probable", "מסתבר"),
+    "minority": ("minority", "דעת מיעוט"),
+    "disputed": ("disputed", "שנוי במחלוקת"),
+    "unknown": ("unknown", "לא ידוע"),
+}
+
+TERM_TYPE = {
+    "species": ("species", "מין"),
+    "genus_or_group": ("genus or group", "סוג או קבוצה"),
+    "folk_category": ("folk category", "קטגוריה עממית"),
+    "product": ("product", "מוצר"),
+    "plant_part": ("plant part", "חלק צמח"),
+}
+
+LIFE_FORM = {
+    "annual": ("annual", "חד-שנתי"),
+    "biennial": ("biennial", "דו-שנתי"),
+    "perennial": ("perennial", "רב-שנתי"),
+    "tree": ("tree", "עץ"),
+    "shrub": ("shrub", "שיח"),
+    "geophyte": ("geophyte", "גאופיט"),
+    "climber": ("climber", "מטפס"),
+    "grass": ("grass", "עשב"),
+    "other": ("other", "אחר"),
+}
+
+ISRAEL_STATUS = {
+    "wild": ("wild", "בר"),
+    "cultivated": ("cultivated", "מגודל"),
+    "naturalized": ("naturalized", "מתאזרח"),
+    "imported": ("imported", "מיובא"),
+    "extinct-local": ("locally extinct", "נכחד מקומית"),
+    "unknown": ("unknown", "לא ידוע"),
+}
+
+EVIDENCE_GROUP = {
+    "rabbinic": ("Rabbinic", "רבני"),
+    "linguistic": ("Linguistic", "לשוני"),
+    "historical_botany": ("Historical botany", "בוטניקה היסטורית"),
+}
+
+# Every enum whose value may be printed, for a single lookup helper.
+_ENUMS = {}
+for _tbl in (CARD_CONFIDENCE, CLAIM_CONFIDENCE, TERM_TYPE, LIFE_FORM,
+             ISRAEL_STATUS, EVIDENCE_GROUP):
+    _ENUMS.update(_tbl)
+
+
+def enum_label(value, lang):
+    """Localized label for an enum value; falls back to the raw value."""
+    pair = _ENUMS.get(value)
+    if not pair:
+        return (value or "").replace("_", " ")
+    return pair[1 if lang == "he" else 0]
+
+
+UI = {
+    "identification": ("Identification", "זיהוי"),
+    "competing": ("Competing identifications", "זיהויים חלופיים"),
+    "names": ("Names", "שמות"),
+    "mishnaic_context": ("Mishnaic and halakhic context", "הקשר משנאי והלכתי"),
+    "halachic": ("Halakhic categories", "קטגוריות הלכתיות"),
+    "safety": ("Safety", "בטיחות"),
+    "field_guide": ("Field identification", "זיהוי בשטח"),
+    "lookalikes": ("Look-alikes", "מינים דומים"),
+    "evidence": ("Evidence", "עדויות"),
+    "sources": ("Sources and qualifications", "מקורות והסתייגויות"),
+    "appearances": ("Appearances", "מופעים"),
+    "unverified": ("[unverified]", "[לא אומת]"),
+    "displayed_as": ("Displayed as", "מוצג כ"),
+    "forms": ("Forms", "צורות"),
+    "download_card": ("Download identity card (PDF)", "הורדת כרטיס זיהוי (PDF)"),
+    "botanical": ("Botanical", "שם בוטני"),
+    "family": ("Family", "משפחה"),
+    "english": ("English", "אנגלית"),
+    "modern_he": ("Modern Hebrew", "עברית מודרנית"),
+    "arabic": ("Arabic", "ערבית"),
+    "external_ids": ("External IDs", "מזהים חיצוניים"),
+    "illustrative": ("Illustrative species.", "מין להמחשה."),
+}
+
+
+def ui(key, lang):
+    pair = UI.get(key)
+    if not pair:
+        return key
+    return pair[1 if lang == "he" else 0]
