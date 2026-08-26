@@ -151,51 +151,40 @@ def promote(req: PromoteRequest) -> PromoteResult:
     reject = list(data.get("reject", {}).values()) if isinstance(data.get("reject"), dict) else data.get("reject", [])
     rules = list(data.get("rules", {}).values()) if isinstance(data.get("rules"), dict) else data.get("rules", [])
 
+    # Delegate to kb-promote.py rather than reimplementing it: the stub writer
+    # (ruamel, via kb_lib) and the dedupe keys (normalized forms + scope) must
+    # match the CLI exactly, or the two entry points diverge.
     import importlib.util
+    import sys
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
     spec = importlib.util.spec_from_file_location("kb_promote", SCRIPTS_DIR / "kb-promote.py")
     kb_promote = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(kb_promote)
+    kb, engine = kb_promote.kb, kb_promote.engine
 
     created = []
     skipped = []
     for d in accept:
         slug = d.get("slug", "")
-        kind = d.get("kind", "person")
-        folder = {"person": "people", "place": "places", "plant": "plants"}.get(kind, "people")
-        out_path = DATA_DIR / folder / f"{slug}.yaml"
+        out_path = DATA_DIR / kb_promote.FOLDER[d.get("kind", "person")] / f"{slug}.yaml"
         if out_path.exists():
             skipped.append(slug)
             continue
-        stub = kb_promote.build_stub(d)
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        kb_promote.write_stub(out_path, stub)
+        kb.save_entity(out_path, kb_promote.build_stub(d))
         created.append(slug)
 
-    # Rejections
-    rej_path = DETECT_DIR / "rejections.yaml"
-    rej_added = 0
-    if reject:
-        import yaml
-        existing = yaml.safe_load(rej_path.read_text(encoding="utf-8")) if rej_path.exists() else []
-        existing = existing or []
-        for r in reject:
-            if not any(e.get("form") == r.get("form") and e.get("kind") == r.get("kind") for e in existing):
-                existing.append(r)
-                rej_added += 1
-        rej_path.write_text(yaml.dump(existing, allow_unicode=True, default_flow_style=False), encoding="utf-8")
+    def rej_key(r):
+        return (engine.normalize_form(r["form"]), r.get("kind"),
+                r.get("scope", "mishna"), r.get("ref"))
 
-    # Rules
-    rules_path = DETECT_DIR / "rules.yaml"
-    rules_added = 0
-    if rules:
-        import yaml
-        existing = yaml.safe_load(rules_path.read_text(encoding="utf-8")) if rules_path.exists() else []
-        existing = existing or []
-        for r in rules:
-            if not any(e.get("form") == r.get("form") and e.get("resolve") == r.get("resolve") for e in existing):
-                existing.append(r)
-                rules_added += 1
-        rules_path.write_text(yaml.dump(existing, allow_unicode=True, default_flow_style=False), encoding="utf-8")
+    def rule_key(r):
+        return (engine.normalize_form(r["form"]), r.get("kind"), r.get("resolve"),
+                r.get("scope", "global"), r.get("masechet"), r.get("ref"))
+
+    rej_added = kb_promote.append_unique(DETECT_DIR / "rejections.yaml", reject, rej_key) if reject else 0
+    rules_added = kb_promote.append_unique(DETECT_DIR / "rules.yaml", rules, rule_key) if rules else 0
 
     return PromoteResult(created=created, skipped=skipped,
                          rejections_added=rej_added, rules_added=rules_added)
@@ -211,7 +200,7 @@ def build() -> BuildResult:
     spec.loader.exec_module(kb_build)
 
     out_path = ENTITIES_DIR / "knowledge.db"
-    counts = kb_build.build(str(DATA_DIR), str(out_path))
+    counts = kb_build.build(DATA_DIR, out_path)
     return BuildResult(path=str(out_path), counts=counts or {})
 
 
@@ -243,31 +232,27 @@ async def render() -> RenderResult:
 
 @router.post("/enrich")
 async def enrich(req: EnrichRequest) -> EnrichResult:
-    cmd = ["python3", str(SCRIPTS_DIR / "kb-enrich.py")]
+    cmd = ["python3", str(SCRIPTS_DIR / "kb-enrich.py"), "--json"]
     if req.masechet:
         cmd += ["--masechet", req.masechet]
 
     proc = await asyncio.create_subprocess_exec(
         *cmd,
         stdout=asyncio.subprocess.PIPE,
-        stderr=asyncio.subprocess.STDOUT,
+        stderr=asyncio.subprocess.PIPE,
     )
-    stdout, _ = await proc.communicate()
-    output = stdout.decode("utf-8", errors="replace")
+    stdout, stderr = await proc.communicate()
+    if proc.returncode != 0:
+        raise HTTPException(
+            500, f"kb-enrich failed ({proc.returncode}): "
+                 f"{stderr.decode('utf-8', errors='replace')[-500:]}")
 
-    import re
-    pages = 0
-    m = re.search(r"(\d+)\s*pages?", output)
-    if m:
-        pages = int(m.group(1))
+    try:
+        result = json.loads(stdout.decode("utf-8", errors="replace"))
+    except json.JSONDecodeError as exc:
+        raise HTTPException(500, f"kb-enrich returned unparseable output: {exc}")
 
-    marks = {}
-    for kind in ("person", "place", "plant"):
-        m = re.search(rf"{kind}\w*:\s*(\d+)", output, re.I)
-        if m:
-            marks[kind] = int(m.group(1))
-
-    return EnrichResult(pages=pages, marks=marks)
+    return EnrichResult(pages=result["pages"], marks=result["marks"])
 
 
 # --- Validate (subprocess) ---
