@@ -115,6 +115,8 @@ def load_entities(data_dir):
 
 
 def build(data_dir, out_path):
+    # Accept str or Path for both, so callers other than main() can't trip on it.
+    data_dir = Path(data_dir)
     out_path = Path(out_path)
     if out_path.exists():
         out_path.unlink()

@@ -21,6 +21,7 @@ Requires: pyyaml (and scripts/verify.py for normalization).
 """
 
 import argparse
+import json
 import re
 import sys
 from pathlib import Path
@@ -191,31 +192,49 @@ def main():
     ap.add_argument("--data", default=str(ROOT / "entities" / "data"))
     ap.add_argument("--masechot", default=str(ROOT / "masechot"))
     ap.add_argument("--out", default=str(ROOT / "entities" / "site" / "read"))
+    ap.add_argument("--masechet", action="append",
+                    help="limit to these masechet slug(s); repeatable")
+    ap.add_argument("--json", action="store_true",
+                    help="emit a machine-readable summary instead of prose")
     args = ap.parse_args()
 
     index = build_index(args.data)
+    if args.masechet:
+        index = {k: v for k, v in index.items() if k in set(args.masechet)}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     root = "../"  # from site/read/<slug>.html up to site/
 
     pages = 0
     total = {}
+    per_masechet = {}
+    skipped = []
     for slug in sorted(index):
         src = Path(args.masechot) / f"{slug}.html"
         if not src.exists():
-            print(f"  skip {slug}: no masechet HTML")
+            skipped.append(slug)
+            if not args.json:
+                print(f"  skip {slug}: no masechet HTML")
             continue
         counter = {}
         enriched = enrich_masechet(src.read_text(encoding="utf-8"), index[slug], root, counter)
         (out / f"{slug}.html").write_text(enriched, encoding="utf-8")
         pages += 1
         marks = sum(counter.values())
+        per_masechet[slug] = dict(counter)
         for k, v in counter.items():
             total[k] = total.get(k, 0) + v
-        print(f"  {slug}.html: {marks} mention(s) {dict(counter)}")
+        if not args.json:
+            print(f"  {slug}.html: {marks} mention(s) {dict(counter)}")
 
-    print(f"\nenriched {pages} masechet page(s) -> {out}")
-    print(f"  marks by type: {total or '(none)'}")
+    if args.json:
+        json.dump({"pages": pages, "marks": total, "out": str(out),
+                   "per_masechet": per_masechet, "skipped": skipped},
+                  sys.stdout, ensure_ascii=False)
+        sys.stdout.write("\n")
+    else:
+        print(f"\nenriched {pages} masechet page(s) -> {out}")
+        print(f"  marks by type: {total or '(none)'}")
     return 0
 
 
