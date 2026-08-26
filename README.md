@@ -26,6 +26,7 @@ This repo contains:
   - `scripts/kb-enrich.py` — weave the entity overlay (CSS-only per-type toggle + links) into copies of the masechot under `entities/site/read/` (display phase 3); canonical masechot are never modified
   - `scripts/kb-import-wikidata.py`, `scripts/kb-import-pleiades.py` — enrich entities from external sources (additive, idempotent; `--input` runs offline against `entities/fixtures/`)
   - `scripts/kb-detect.py` + `scripts/kb-promote.py` — populate the KB from the corpus: detect entities mishna-by-mishna (`--mode bold` offline, `--mode llm` on your machine), review in `entities/review/index.html`, promote into stubs / rejections / rules ([detection spec](docs/entities-detection.md))
+  - `scripts/kb-card.py` — render a plant entity into a bilingual illustrated A4 PDF identity card (English then Hebrew) via headless Chrome, with a rasterise-and-inspect verification pass ([playbook](docs/plant-identity-cards.md))
   - `scripts/kb-selftest.py` — quick offline smoke of the §8 merge-rule invariants
   - `tests/` — full suite, one module per deliverable: `python3 -m unittest discover -s tests -t tests`
 - **A Claude skill** (`.claude/skills/mishnah/`) for interactive formatting in Claude Code
@@ -103,6 +104,18 @@ python3 scripts/merge.py output/*.json
 ```
 
 Only `merge.py` writes to `masechot/`. Handles both patching existing mishnayot and inserting missing ones.
+
+### Plant identity cards
+
+```bash
+python3 scripts/kb-card.py --slug chitah            # -> output/pdf/*.pdf
+python3 scripts/kb-card.py --slug chitah --verify   # + rasterise and check every page
+python3 scripts/kb-card.py --all --json
+```
+
+Renders a researched plant entity into a bilingual A4 PDF — English pages first, Hebrew second — using headless Chrome so RTL, nikkud and embedded Latin binomials lay out correctly. `--verify` reopens the PDF, checks the page count and extractable text, rasterises every page and flags blank pages and missing glyphs; the rendered PNGs are left in `output/pdf/.render/<slug>/` so they can be inspected by eye, which the playbook requires and no automated check replaces.
+
+The generator refuses to emit a card when `identification.confidence` is `indeterminate`, or when no image carries both a creator and a licence. Research standards and the full quality checklist are in [docs/plant-identity-cards.md](docs/plant-identity-cards.md); `entities/data/plants/chitah.yaml` is the worked exemplar.
 
 ## Using the Claude Code Skill
 

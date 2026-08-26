@@ -20,7 +20,27 @@
           "items": { "type": "string" },
           "description": "Spelling + plural + inflected forms."
         },
-        "en_common": { "type": "string" }
+        "en_common": { "type": "string" },
+        "transliteration": { "type": "string" },
+        "manuscript_variants": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Playbook §4.1: variant spellings attested in manuscripts or printed editions."
+        },
+        "cognates": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Playbook §4.1/§4.4: ancient cognates. Distinct from `names.arabic`, which is the MODERN Arabic plant name.",
+          "properties": {
+            "aramaic": { "type": "array", "items": { "type": "string" } },
+            "syriac": { "type": "array", "items": { "type": "string" } },
+            "arabic": { "type": "array", "items": { "type": "string" } },
+            "greek": { "type": "array", "items": { "type": "string" } },
+            "latin": { "type": "array", "items": { "type": "string" } },
+            "persian": { "type": "array", "items": { "type": "string" } },
+            "akkadian": { "type": "array", "items": { "type": "string" } }
+          }
+        }
       }
     },
     "term_type": { "enum": ["species", "genus_or_group", "folk_category", "product", "plant_part"] },
@@ -28,7 +48,18 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "consensus": { "enum": ["identified", "contested", "unknown"] },
+        "consensus": {
+          "enum": ["identified", "contested", "unknown"],
+          "description": "Coarse KB-level roll-up, consumed by kb-render/kb-build."
+        },
+        "confidence": {
+          "enum": ["secure", "probable", "disputed", "indeterminate"],
+          "description": "Playbook §4.7 rating, printed on the identity card. `indeterminate` means no card should be produced."
+        },
+        "rank_caveat": {
+          "$ref": "#/$defs/text",
+          "description": "Playbook §4.7/§11: state it explicitly when the genus is probable but the species is not."
+        },
         "display_taxon": {
           "type": "string",
           "description": "The chosen taxon for rendering. Absent for folk_category terms (use `members`)."
@@ -74,12 +105,113 @@
         }
       }
     },
+    "botany": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Playbook §5D. Every field bilingual; the card prints English then Hebrew.",
+      "properties": {
+        "habit": { "$ref": "#/$defs/text" },
+        "life_form": { "enum": ["annual", "biennial", "perennial", "tree", "shrub", "geophyte", "climber", "grass", "other"] },
+        "roots": { "$ref": "#/$defs/text" },
+        "stem": { "$ref": "#/$defs/text" },
+        "leaves": { "$ref": "#/$defs/text" },
+        "flowers": { "$ref": "#/$defs/text" },
+        "fruit": { "$ref": "#/$defs/text" },
+        "size": { "$ref": "#/$defs/text" },
+        "colour": { "$ref": "#/$defs/text" },
+        "scent": { "$ref": "#/$defs/text" },
+        "distinguishing": { "$ref": "#/$defs/text" }
+      }
+    },
+    "phenology": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Playbook §5E: life cycle and seasonality.",
+      "properties": {
+        "germination": { "$ref": "#/$defs/text" },
+        "vegetative": { "$ref": "#/$defs/text" },
+        "flowering": { "$ref": "#/$defs/text" },
+        "fruiting": { "$ref": "#/$defs/text" },
+        "harvest": { "$ref": "#/$defs/text" },
+        "dormancy": { "$ref": "#/$defs/text" },
+        "variation": { "$ref": "#/$defs/text" }
+      }
+    },
+    "ecology": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Playbook §5G: geography and ecology.",
+      "properties": {
+        "native_range": { "$ref": "#/$defs/text" },
+        "distribution": { "$ref": "#/$defs/text" },
+        "israel_status": {
+          "enum": ["wild", "cultivated", "naturalized", "imported", "extinct-local", "unknown"],
+          "description": "Status in the Land of Israel."
+        },
+        "israel_notes": { "$ref": "#/$defs/text" },
+        "habitat": { "$ref": "#/$defs/text" },
+        "soil": { "$ref": "#/$defs/text" },
+        "moisture": { "$ref": "#/$defs/text" },
+        "elevation": { "$ref": "#/$defs/text" },
+        "climate": { "$ref": "#/$defs/text" },
+        "trade_routes": {
+          "$ref": "#/$defs/text",
+          "description": "Relevant when the Mishnaic item was imported rather than local."
+        },
+        "conservation": { "$ref": "#/$defs/text" }
+      }
+    },
+    "field_marks": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Playbook §5H: what someone could actually check in the field.",
+      "properties": {
+        "features": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+        "lookalikes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "taxon": { "type": "string" },
+              "distinguish": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Playbook §5F: mandatory for toxic, irritant, psychoactive or allergenic plants. Never unqualified treatment advice.",
+      "properties": {
+        "level": { "enum": ["none-known", "caution", "toxic", "protected"] },
+        "warnings": { "type": "array", "items": { "$ref": "#/$defs/text" } }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Playbook §4.3-§4.5. Every entry is a provenance-tagged claim; `confirmed: false` marks a citation not yet verified against the source.",
+      "properties": {
+        "rabbinic": { "type": "array", "items": { "$ref": "claim.schema.json" } },
+        "linguistic": { "type": "array", "items": { "$ref": "claim.schema.json" } },
+        "historical_botany": { "type": "array", "items": { "$ref": "claim.schema.json" } }
+      }
+    },
     "media": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "photo": { "type": ["string", "null"] },
-        "illustration": { "type": ["string", "null"] }
+        "photo": { "type": ["string", "null"], "description": "Legacy bare URL, used by kb-render. Cards require `images`." },
+        "illustration": { "type": ["string", "null"] },
+        "images": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/image" },
+          "description": "Playbook §6: card-grade images. Attribution is mandatory, so kb-card refuses to emit a card from a bare `photo` URL."
+        }
       }
     },
     "appearances": { "$ref": "#/$defs/appearances" },
@@ -95,6 +227,36 @@
     }
   },
   "$defs": {
+    "text": {
+      "type": "object",
+      "required": ["en"],
+      "additionalProperties": false,
+      "description": "Bilingual prose. Playbook §7 requires a genuine Hebrew adaptation, not a shortened summary, so `he` is required for a finished card even though the schema allows drafting in English first.",
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "he": { "type": "string" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "required": ["url", "creator", "license"],
+      "additionalProperties": false,
+      "description": "Playbook §6: lawful, reusable, human-readably attributed.",
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "file": { "type": "string", "description": "Local path or source filename." },
+        "creator": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "repository": { "type": "string", "description": "Human-readable host, e.g. Wikimedia Commons. NOT a provenance key into sources.yaml." },
+        "caption": { "$ref": "#/$defs/text" },
+        "role": { "enum": ["hero", "plant", "product", "detail", "habitat"] },
+        "illustrative": {
+          "type": "boolean",
+          "description": "True when the photo shows a representative species rather than the identified taxon. Playbook §4.7 requires it be labelled as such."
+        },
+        "depicts_taxon": { "type": "string" }
+      }
+    },
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
     "status": { "enum": ["stub", "enriched", "reviewed", "confirmed"] },
     "appearances": {

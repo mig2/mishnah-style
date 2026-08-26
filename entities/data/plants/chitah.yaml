@@ -4,10 +4,29 @@ term:
   he: "חיטה"
   variants: ["חטה", "חטים", "חיטים"]    # spelling + plural forms
   en_common: "wheat"
+  transliteration: "chitah"
+  manuscript_variants: ["חטה", "חיטה"]   # defective/plene; both widely attested
+  cognates:
+    aramaic: ["חטתא", "חיטיא"]
+    arabic: ["حنطة"]
+    akkadian: ["kibtu"]
 term_type: species
 identification:
   consensus: identified       # an uncontested term carries a single candidate;
+  confidence: secure          # playbook §4.7: rabbinic, linguistic and botanical evidence converge
   display_taxon: "Triticum aestivum"   # a contested term (e.g. ezov) would carry >1
+  rank_caveat:
+    en: >-
+      The Mishnaic term denotes wheat as a crop, not a modern species concept.
+      Both free-threshing bread wheat (Triticum aestivum) and durum wheat
+      (T. durum) were grown in Roman-period Israel, and the Mishnah does not
+      distinguish them. T. aestivum is used as the display taxon; the
+      photograph illustrates the crop rather than proving one species.
+    he: >-
+      המונח המשנאי מציין את החיטה כגידול חקלאי, ולא מושג מיני מודרני.
+      גם חיטת לחם (Triticum aestivum) וגם חיטת דורום (T. durum) גודלו בארץ
+      ישראל בתקופה הרומית, והמשנה אינה מבחינה ביניהן. T. aestivum משמש
+      כטקסון התצוגה; התצלום ממחיש את הגידול ואינו מוכיח מין יחיד.
   candidates:
     - value: { taxon: "Triticum aestivum", rank: species }
       ids: { wikidata_qid: Q12100, gbif_id: null, powo_id: null }
@@ -15,6 +34,12 @@ identification:
       asserted_by: Feliks
       confidence: accepted
       confirmed: false
+    - value: { taxon: "Triticum durum", rank: species }
+      source: low
+      asserted_by: Löw
+      confidence: probable
+      confirmed: false
+      note: "Durum is the likelier candidate for much of Roman-period cultivation; the Mishnah does not distinguish the two."
 names:
   botanical: "Triticum aestivum"
   family: "Poaceae"
@@ -24,9 +49,199 @@ names:
 usage:
   ethnobotanical: ["food"]
   halachic: ["kilayim", "maaser-dagan", "challah", "chadash"]   # DERIVED; see vocab/halachic-categories.yaml
+botany:
+  life_form: annual
+  habit:
+    en: "An erect annual grass forming tufts of a few tillers from a single seed."
+    he: "עשב חד-שנתי זקוף היוצר צרורות של כמה גבעולים מזרע יחיד."
+  roots:
+    en: "Fibrous, shallow; a seminal root system at germination followed by nodal roots from the crown."
+    he: "שורשים סיביים ורדודים; מערכת שורשים ראשונית בנביטה ולאחריה שורשים צומתיים מן הכתר."
+  stem:
+    en: "A hollow, jointed culm, typically 60–120 cm, with swollen nodes."
+    he: "קנה חלול ומפורק, בדרך כלל 60–120 ס\"מ, בעל פרקים נפוחים."
+  leaves:
+    en: "Alternate, linear, parallel-veined, with a short ligule and small clasping auricles at the sheath."
+    he: "עלים סירוגיים, קוויים, בעלי עצבים מקבילים, עם לשונית קצרה ואוזניות קטנות המקיפות את הנדן."
+  flowers:
+    en: >-
+      Wind-pollinated and inconspicuous, borne in spikelets arranged directly on
+      a terminal spike (ear). Awns may be long, short or absent by cultivar.
+    he: >-
+      פרחים מואבקי-רוח וחסרי בולטות, נישאים בשיבולונים הערוכים ישירות על
+      שיבולת סופית. המלענים עשויים להיות ארוכים, קצרים או נעדרים לפי הזן.
+  fruit:
+    en: >-
+      A caryopsis — a one-seeded dry grain in which the seed coat is fused to the
+      fruit wall. Free-threshing in T. aestivum, unlike the hulled kussemet.
+    he: >-
+      גרגר (קריופסיס) — פרי יבש חד-זרעי שבו קליפת הזרע מאוחה לדופן הפרי.
+      ב-T. aestivum הדיש חופשי, בשונה מן הכוסמין הנתון במוץ.
+  size:
+    en: "Culms 60–120 cm; ear 5–12 cm; grain 5–8 mm long."
+    he: "גבעולים 60–120 ס\"מ; שיבולת 5–12 ס\"מ; גרגר באורך 5–8 מ\"מ."
+  colour:
+    en: "Green when growing, ripening through gold to straw-brown; grain amber to reddish."
+    he: "ירוק בעת הגידול, מבשיל דרך זהוב לחום-קש; הגרגר ענברי עד אדמדם."
+  distinguishing:
+    en: >-
+      Distinguished from barley by a shorter, plumper ear, generally shorter or
+      absent awns, and small hairy auricles rather than the large smooth ones
+      of barley.
+    he: >-
+      נבדלת מן השעורה בשיבולת קצרה ומלאה יותר, במלענים קצרים או נעדרים,
+      ובאוזניות קטנות ושעירות במקום האוזניות הגדולות והחלקות של השעורה.
+phenology:
+  germination:
+    en: "Sown after the first rains, roughly Marcheshvan; emergence within one to two weeks."
+    he: "נזרעת לאחר היורה, בערך במרחשוון; הנביטה תוך שבוע עד שבועיים."
+  vegetative:
+    en: "Tillering through the winter months."
+    he: "השתבלות והתפצלות במהלך חודשי החורף."
+  flowering:
+    en: "Spring, roughly Adar to Nisan."
+    he: "אביב, בערך מאדר עד ניסן."
+  fruiting:
+    en: "Grain fills and ripens from Nisan into Iyar."
+    he: "הגרגר מתמלא ומבשיל מניסן ואילך אל תוך אייר."
+  harvest:
+    en: >-
+      Later than barley — the wheat harvest is marked by Shavuot, whereas the
+      barley harvest is marked by the omer.
+    he: >-
+      מאוחר מן השעורה — קציר החיטים מסומן בשבועות, ואילו קציר השעורים
+      מסומן בעומר.
+  variation:
+    en: "Earlier in the warm Jordan Valley, later in the hill country and the Galilee."
+    he: "מוקדם יותר בבקעת הירדן החמה, מאוחר יותר בהרים ובגליל."
+ecology:
+  native_range:
+    en: "Domesticated in the Fertile Crescent; wild progenitors occur in the Levant."
+    he: "בויתה בסהר הפורה; אבותיה הבר מצויים בלבנט."
+  distribution:
+    en: "Now cultivated worldwide across temperate and Mediterranean zones."
+    he: "כיום מגודלת בכל העולם באזורים ממוזגים וים-תיכוניים."
+  israel_status: cultivated
+  israel_notes:
+    en: "A staple field crop throughout the Mishnaic period, and one of the seven species."
+    he: "גידול שדה יסודי לאורך התקופה המשנאית, ואחד משבעת המינים."
+  habitat:
+    en: "Open cultivated fields; not persistent as a wild plant."
+    he: "שדות פתוחים ומעובדים; אינה מתמידה כצמח בר."
+  soil:
+    en: "Prefers deep, well-drained loam; tolerates a range of soils."
+    he: "מעדיפה קרקע חמרה עמוקה ומנוקזת; סובלת מגוון קרקעות."
+  moisture:
+    en: "Rain-fed winter crop; roughly 300 mm of rainfall or more."
+    he: "גידול חורף הניזון מגשם; כ-300 מ\"מ משקעים ומעלה."
+  climate:
+    en: "Mediterranean — a wet winter growing season and a dry summer ripening."
+    he: "אקלים ים-תיכוני — עונת גידול חורפית גשומה והבשלה קיצית יבשה."
+  conservation:
+    en: "Not of conservation concern; a globally cultivated crop."
+    he: "אינה בסכנת הכחדה; גידול חקלאי עולמי."
+field_marks:
+  features:
+    - en: "Hollow round culm with swollen, solid nodes."
+      he: "קנה עגול וחלול בעל פרקים נפוחים ומלאים."
+    - en: "Terminal spike with spikelets seated directly on the rachis, not on stalks."
+      he: "שיבולת סופית שהשיבולונים יושבים בה ישירות על הציר, ולא על עוקצים."
+    - en: "Small, hairy auricles clasping the stem at the leaf base."
+      he: "אוזניות קטנות ושעירות המקיפות את הגבעול בבסיס העלה."
+    - en: "Grain threshes free of its husk when rubbed between the palms."
+      he: "הגרגר משתחרר ממוצו בשפשוף בין כפות הידיים."
+  lookalikes:
+    - name: "barley"
+      taxon: "Hordeum vulgare"
+      distinguish:
+        en: "Long conspicuous awns, a longer nodding ear, and large smooth hairless auricles."
+        he: "מלענים ארוכים ובולטים, שיבולת ארוכה ומורכנת, ואוזניות גדולות חלקות וחסרות שיער."
+    - name: "kussemet (emmer/spelt)"
+      taxon: "Triticum dicoccum"
+      distinguish:
+        en: "Hulled — the grain stays enclosed in glumes after threshing, and the ear breaks into segments."
+        he: "נתונה במוץ — הגרגר נשאר עטוף בגלומות לאחר הדיש, והשיבולת מתפרקת למקטעים."
+    - name: "oats (shibbolet shu'al)"
+      taxon: "Avena sativa"
+      distinguish:
+        en: "An open branching panicle rather than a compact spike."
+        he: "מכבד פתוח ומסועף במקום שיבולת צפופה."
+safety:
+  level: caution
+  warnings:
+    - en: >-
+        Wheat contains gluten and is unsuitable for people with coeliac disease
+        or wheat allergy. Ergot (Claviceps purpurea) on damp cereal heads is
+        toxic. This card is not medical guidance.
+      he: >-
+        החיטה מכילה גלוטן ואינה מתאימה לחולי צליאק או לאלרגיים לחיטה.
+        פטריית הקרן (Claviceps purpurea) על שיבולים לחות רעילה.
+        כרטיס זה אינו מהווה הדרכה רפואית.
+evidence:
+  rabbinic:
+    - value:
+        work: "Mishnah"
+        ref: "kilayim 1:1"
+        quote_he: "הַחִטִּים וְהַזּוּנִין אֵינָן כִּלְאַיִם זֶה בָזֶה"
+        gloss_en: "Wheat and zunin are not kilayim with one another."
+      source: sefaria
+      confidence: accepted
+      confirmed: true
+      note: "Verified against masechot/kilayim.html in this repo."
+    - value:
+        work: "Mishnah"
+        ref: "challah 1:1"
+        quote_he: "חֲמִשָּׁה דְבָרִים חַיָּבִים בַּחַלָּה: הַחִטִּים, וְהַשְּׂעוֹרִים, וְהַכֻּסְּמִין, וְשִׁבֹּלֶת שׁוּעָל, וְשִׁיפוֹן"
+        gloss_en: "Five species are obligated in challah: wheat, barley, spelt, oats and rye."
+      source: sefaria
+      confidence: accepted
+      confirmed: true
+      note: "Verified against masechot/challah.html in this repo. Establishes wheat as first of the five grains."
+    - value:
+        work: "Mishnah"
+        ref: "pesachim 2:5"
+        quote_he: "אֵלּוּ דְבָרִים שֶׁאָדָם יוֹצֵא בָהֶן יְדֵי חוֹבָתוֹ בְּפֶסַח: בְּחִטִּים, בִּשְׂעוֹרִים"
+        gloss_en: "These are the species with which one fulfils the Pesach obligation: wheat, barley..."
+      source: sefaria
+      confidence: accepted
+      confirmed: true
+      note: "Verified against masechot/pesachim.html in this repo."
+  linguistic:
+    - value:
+        claim: "חיטה is the common Semitic cereal term, cognate with Aramaic חטתא, Arabic حنطة and Akkadian kibtu."
+      source: low
+      asserted_by: Löw
+      confidence: probable
+      confirmed: false
+      note: "Cognate set is uncontroversial, but the specific references in Löw have not been checked against the printed edition."
+  historical_botany:
+    - value:
+        claim: "Identified with cultivated wheat by the standard treatments of rabbinic flora."
+      source: feliks
+      asserted_by: Feliks
+      confidence: accepted
+      confirmed: false
+      note: "Page references not verified in this session."
 media:
   photo: "https://commons.wikimedia.org/wiki/Category:Triticum_aestivum"
   illustration: "https://commons.wikimedia.org/wiki/Category:Köhler%27s_Medizinal-Pflanzen"
+  images:
+    - url: "https://upload.wikimedia.org/wikipedia/commons/8/8a/Triticum_aestivum_15-p.bot-triti.aesti-01.jpg"
+      file: "Triticum_aestivum_15-p.bot-triti.aesti-01.jpg"
+      creator: "Ayotte, Gilles, 1948-"
+      license: "CC BY-SA 4.0"
+      repository: "Wikimedia Commons"
+      role: hero
+      illustrative: true
+      depicts_taxon: "Triticum aestivum"
+      caption:
+        en: >-
+          Stem, leaves and awned spike of bread wheat (Triticum aestivum).
+          Illustrative of the crop: the Mishnaic term does not fix a single
+          modern species.
+        he: >-
+          גבעול, עלים ושיבולת מלענית של חיטת לחם (Triticum aestivum).
+          להמחשת הגידול: המונח המשנאי אינו קובע מין מודרני יחיד.
 appearances:                  # detector-populated later; a few real ones shown as fixtures
   mishnah: ["kilayim 1:1", "challah 1:1", "pesachim 2:5"]
   other:   []
