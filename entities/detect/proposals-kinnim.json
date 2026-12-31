@@ -1,0 +1,131 @@
+{
+  "run": {
+    "mode": "bold",
+    "counts": {
+      "mishnayot": 4,
+      "known": 0,
+      "new": 5,
+      "ambiguous": 0,
+      "suppressed": 0
+    }
+  },
+  "mishnayot": [
+    {
+      "ref": "kinnim 1:4",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        }
+      ]
+    },
+    {
+      "ref": "kinnim 2:3",
+      "detected": [
+        {
+          "form": "וְיֵשׁ אוֹמְרִים",
+          "kind": "person",
+          "status": "new",
+          "proposal": "ויש אומרים"
+        }
+      ]
+    },
+    {
+      "ref": "kinnim 2:5",
+      "detected": [
+        {
+          "form": "בֶּן עַזַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בן עזאי"
+        }
+      ]
+    },
+    {
+      "ref": "kinnim 3:6",
+      "detected": [
+        {
+          "form": "בֶּן עַזַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בן עזאי"
+        },
+        {
+          "form": "רַבִּי יְהוֹשֻׁעַ",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהושע"
+        },
+        {
+          "form": "וְיֵשׁ אוֹמְרִים",
+          "kind": "person",
+          "status": "new",
+          "proposal": "ויש אומרים"
+        },
+        {
+          "form": "רַבִּי שִׁמְעוֹן בֶּן עֲקַשְׁיָא",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי שמעון בן עקשיא"
+        }
+      ]
+    }
+  ],
+  "proposals": {
+    "רבי יוסי": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יוֹסֵי"
+      ],
+      "refs": [
+        "kinnim 1:4"
+      ],
+      "suggested_slug": null
+    },
+    "ויש אומרים": {
+      "kind": "person",
+      "forms": [
+        "וְיֵשׁ אוֹמְרִים"
+      ],
+      "refs": [
+        "kinnim 2:3",
+        "kinnim 3:6"
+      ],
+      "suggested_slug": null
+    },
+    "בן עזאי": {
+      "kind": "person",
+      "forms": [
+        "בֶּן עַזַּאי"
+      ],
+      "refs": [
+        "kinnim 2:5",
+        "kinnim 3:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהושע": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוֹשֻׁעַ"
+      ],
+      "refs": [
+        "kinnim 3:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי שמעון בן עקשיא": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי שִׁמְעוֹן בֶּן עֲקַשְׁיָא"
+      ],
+      "refs": [
+        "kinnim 3:6"
+      ],
+      "suggested_slug": null
+    }
+  },
+  "ambiguous": []
+}

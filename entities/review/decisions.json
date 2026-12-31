@@ -1,0 +1,85 @@
+{
+  "accept": [
+    {
+      "kind": "person",
+      "slug": "yehoshua",
+      "variants": [
+        "רַבִּי יְהוֹשֻׁעַ"
+      ],
+      "refs": [
+        "brachot 1:2",
+        "brachot 4:3",
+        "brachot 4:4"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבִּי יְהוֹשֻׁעַ"
+      }
+    },
+    {
+      "kind": "person",
+      "slug": "gamliel",
+      "variants": [
+        "רַבָּן גַּמְלִיאֵל"
+      ],
+      "refs": [
+        "brachot 1:1",
+        "brachot 2:5",
+        "brachot 4:3",
+        "brachot 6:8"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבָּן גַּמְלִיאֵל"
+      }
+    },
+    {
+      "kind": "person",
+      "slug": "eliezer",
+      "variants": [
+        "רַבִּי אֱלִיעֶזֶר"
+      ],
+      "refs": [
+        "brachot 1:1",
+        "brachot 1:2",
+        "brachot 4:4",
+        "brachot 5:2",
+        "brachot 7:5"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבִּי אֱלִיעֶזֶר"
+      }
+    },
+    {
+      "kind": "plant",
+      "slug": "karti",
+      "variants": [
+        "כַרְתִּי"
+      ],
+      "refs": [
+        "brachot 1:2"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "כַרְתִּי"
+      }
+    },
+    {
+      "kind": "place",
+      "slug": "mitzrayim",
+      "variants": [
+        "מִצְרַיִם"
+      ],
+      "refs": [
+        "brachot 1:5"
+      ],
+      "type": "settlement",
+      "names": {
+        "he": "מִצְרַיִם"
+      }
+    }
+  ],
+  "reject": [],
+  "rules": []
+}

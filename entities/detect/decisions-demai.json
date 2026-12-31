@@ -1,0 +1,234 @@
+{
+  "accept": {
+    "השיתין": {
+      "kind": "plant",
+      "slug": "shitin",
+      "variants": [
+        "הַשִּׁיתִין"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הַשִּׁיתִין"
+      }
+    },
+    "הרימין": {
+      "kind": "plant",
+      "slug": "rimin",
+      "variants": [
+        "הָרִימִין"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הָרִימִין"
+      }
+    },
+    "העזרדין": {
+      "kind": "plant",
+      "slug": "uzradin",
+      "variants": [
+        "הָעֻזְרָדִין"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הָעֻזְרָדִין"
+      }
+    },
+    "בנות שוח": {
+      "kind": "plant",
+      "slug": "benot-shuach",
+      "variants": [
+        "בְנוֹת שׁוּחַ"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "בְנוֹת שׁוּחַ"
+      }
+    },
+    "בנות שקמה": {
+      "kind": "plant",
+      "slug": "benot-shikma",
+      "variants": [
+        "בְנוֹת שִׁקְמָה"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "בְנוֹת שִׁקְמָה"
+      }
+    },
+    "נובלות התמרה": {
+      "kind": "plant",
+      "slug": "novlot-hatmara",
+      "variants": [
+        "נוֹבְלוֹת הַתְּמָרָה"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "נוֹבְלוֹת הַתְּמָרָה"
+      }
+    },
+    "הגפנין": {
+      "kind": "plant",
+      "slug": "gufnin",
+      "variants": [
+        "הַגֻּפְנִין"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הַגֻּפְנִין"
+      }
+    },
+    "הנצפה": {
+      "kind": "plant",
+      "slug": "nitzpa",
+      "variants": [
+        "הַנִּצְפָּה"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הַנִּצְפָּה"
+      }
+    },
+    "האוג": {
+      "kind": "plant",
+      "slug": "og",
+      "variants": [
+        "הָאוֹג"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הָאוֹג"
+      }
+    },
+    "הכסבר": {
+      "kind": "plant",
+      "slug": "kusbar",
+      "variants": [
+        "הַכֻּסְבָּר"
+      ],
+      "refs": [
+        "demai 1:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "הַכֻּסְבָּר"
+      }
+    },
+    "דבלה": {
+      "kind": "plant",
+      "slug": "devela",
+      "variants": [
+        "דְּבֵלָה",
+        "דְבֵלָה"
+      ],
+      "refs": [
+        "demai 2:1",
+        "demai 5:5"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "דְּבֵלָה"
+      }
+    },
+    "תמרים": {
+      "kind": "plant",
+      "slug": "temarim",
+      "variants": [
+        "תְּמָרִים",
+        "תְמָרִים"
+      ],
+      "refs": [
+        "demai 2:1",
+        "demai 5:5"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "תְּמָרִים"
+      }
+    },
+    "חרובים": {
+      "kind": "plant",
+      "slug": "charuvim",
+      "variants": [
+        "חָרוּבִים"
+      ],
+      "refs": [
+        "demai 2:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "חָרוּבִים"
+      }
+    },
+    "ארז": {
+      "kind": "plant",
+      "slug": "orez",
+      "variants": [
+        "אֹרֶז"
+      ],
+      "refs": [
+        "demai 2:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "אֹרֶז"
+      }
+    },
+    "כמון": {
+      "kind": "plant",
+      "slug": "kamon",
+      "variants": [
+        "כַּמּוֹן"
+      ],
+      "refs": [
+        "demai 2:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "כַּמּוֹן"
+      }
+    },
+    "גרוגרות": {
+      "kind": "plant",
+      "slug": "gerogarot",
+      "variants": [
+        "גְרוֹגָרוֹת"
+      ],
+      "refs": [
+        "demai 5:5"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "גְרוֹגָרוֹת"
+      }
+    }
+  },
+  "reject": {},
+  "rules": {}
+}

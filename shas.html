@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mishnah Verification Report</title>
+<style>
+body { font-family: -apple-system, system-ui, sans-serif; max-width: 60em;
+       margin: 2em auto; padding: 0 1.5em; color: #1a1a1a; }
+h1 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; margin-top: 2em; border-bottom: 1px solid #ccc;
+      padding-bottom: 0.3em; }
+.timestamp { color: #666; font-size: 0.9rem; }
+.summary { font-size: 1.2rem; padding: 0.8em; border-radius: 6px; margin: 1em 0; }
+.summary.ok { background: #e6f9e6; border: 1px solid #4a4; }
+.summary.err { background: #fde8e8; border: 1px solid #c44; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { padding: 0.4em 0.8em; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f5f5f5; font-weight: 600; }
+tr.ok td { color: #2a7a2a; }
+tr.err td { color: #a33; }
+tr.err td a { color: #a33; }
+.issue { padding: 0.3em 0; font-size: 0.95rem; }
+.ref { font-weight: 600; margin-right: 0.5em; }
+.tag { display: inline-block; font-size: 0.75rem; font-weight: 700;
+        padding: 0.1em 0.4em; border-radius: 3px; margin-right: 0.3em;
+        text-transform: uppercase; }
+.tag.missing { background: #fde8e8; color: #a33; }
+.tag.added { background: #fff3cd; color: #856404; }
+.tag.changed { background: #e8f0fe; color: #1a56db; }
+.hebrew { font-family: "SBL Hebrew", "Noto Serif Hebrew", serif;
+           direction: rtl; unicode-bidi: isolate; }
+</style>
+</head>
+<body>
+<h1>Mishnah Verification Report</h1>
+<p class="timestamp">2026-05-24 13:52 UTC</p>
+
+<div class="summary ok">
+  4192 mishnayot checked — 4192 clean, 0 with differences
+</div>
+
+<table>
+<tr><th>Masechet</th><th>Total</th><th>Clean</th><th>Errors</th></tr>
+<tr class="ok"><td>Berakhot</td><td>57</td><td>57</td><td>0</td></tr><tr class="ok"><td>Peah</td><td>69</td><td>69</td><td>0</td></tr><tr class="ok"><td>Demai</td><td>53</td><td>53</td><td>0</td></tr><tr class="ok"><td>Kilayim</td><td>77</td><td>77</td><td>0</td></tr><tr class="ok"><td>Sheviit</td><td>89</td><td>89</td><td>0</td></tr><tr class="ok"><td>Terumot</td><td>101</td><td>101</td><td>0</td></tr><tr class="ok"><td>Maasrot</td><td>40</td><td>40</td><td>0</td></tr><tr class="ok"><td>Maaser_Sheni</td><td>57</td><td>57</td><td>0</td></tr><tr class="ok"><td>Challah</td><td>38</td><td>38</td><td>0</td></tr><tr class="ok"><td>Orlah</td><td>35</td><td>35</td><td>0</td></tr><tr class="ok"><td>Bikkurim</td><td>39</td><td>39</td><td>0</td></tr><tr class="ok"><td>Shabbat</td><td>139</td><td>139</td><td>0</td></tr><tr class="ok"><td>Eruvin</td><td>96</td><td>96</td><td>0</td></tr><tr class="ok"><td>Pesachim</td><td>89</td><td>89</td><td>0</td></tr><tr class="ok"><td>Shekalim</td><td>52</td><td>52</td><td>0</td></tr><tr class="ok"><td>Yoma</td><td>61</td><td>61</td><td>0</td></tr><tr class="ok"><td>Sukkah</td><td>53</td><td>53</td><td>0</td></tr><tr class="ok"><td>Beitzah</td><td>42</td><td>42</td><td>0</td></tr><tr class="ok"><td>Rosh_Hashanah</td><td>35</td><td>35</td><td>0</td></tr><tr class="ok"><td>Taanit</td><td>34</td><td>34</td><td>0</td></tr><tr class="ok"><td>Megillah</td><td>33</td><td>33</td><td>0</td></tr><tr class="ok"><td>Moed_Katan</td><td>24</td><td>24</td><td>0</td></tr><tr class="ok"><td>Chagigah</td><td>23</td><td>23</td><td>0</td></tr><tr class="ok"><td>Yevamot</td><td>128</td><td>128</td><td>0</td></tr><tr class="ok"><td>Ketubot</td><td>111</td><td>111</td><td>0</td></tr><tr class="ok"><td>Nedarim</td><td>90</td><td>90</td><td>0</td></tr><tr class="ok"><td>Nazir</td><td>60</td><td>60</td><td>0</td></tr><tr class="ok"><td>Sotah</td><td>67</td><td>67</td><td>0</td></tr><tr class="ok"><td>Gittin</td><td>75</td><td>75</td><td>0</td></tr><tr class="ok"><td>Kiddushin</td><td>47</td><td>47</td><td>0</td></tr><tr class="ok"><td>Bava_Kamma</td><td>79</td><td>79</td><td>0</td></tr><tr class="ok"><td>Bava_Metzia</td><td>101</td><td>101</td><td>0</td></tr><tr class="ok"><td>Bava_Batra</td><td>86</td><td>86</td><td>0</td></tr><tr class="ok"><td>Sanhedrin</td><td>71</td><td>71</td><td>0</td></tr><tr class="ok"><td>Makkot</td><td>34</td><td>34</td><td>0</td></tr><tr class="ok"><td>Shevuot</td><td>62</td><td>62</td><td>0</td></tr><tr class="ok"><td>Eduyot</td><td>74</td><td>74</td><td>0</td></tr><tr class="ok"><td>Avodah_Zarah</td><td>50</td><td>50</td><td>0</td></tr><tr class="ok"><td>Avot</td><td>108</td><td>108</td><td>0</td></tr><tr class="ok"><td>Horayot</td><td>20</td><td>20</td><td>0</td></tr><tr class="ok"><td>Zevachim</td><td>101</td><td>101</td><td>0</td></tr><tr class="ok"><td>Menachot</td><td>93</td><td>93</td><td>0</td></tr><tr class="ok"><td>Chullin</td><td>74</td><td>74</td><td>0</td></tr><tr class="ok"><td>Bekhorot</td><td>73</td><td>73</td><td>0</td></tr><tr class="ok"><td>Arakhin</td><td>50</td><td>50</td><td>0</td></tr><tr class="ok"><td>Temurah</td><td>35</td><td>35</td><td>0</td></tr><tr class="ok"><td>Keritot</td><td>43</td><td>43</td><td>0</td></tr><tr class="ok"><td>Meilah</td><td>38</td><td>38</td><td>0</td></tr><tr class="ok"><td>Tamid</td><td>34</td><td>34</td><td>0</td></tr><tr class="ok"><td>Middot</td><td>34</td><td>34</td><td>0</td></tr><tr class="ok"><td>Kinnim</td><td>15</td><td>15</td><td>0</td></tr><tr class="ok"><td>Kelim</td><td>254</td><td>254</td><td>0</td></tr><tr class="ok"><td>Ohalot</td><td>134</td><td>134</td><td>0</td></tr><tr class="ok"><td>Negaim</td><td>115</td><td>115</td><td>0</td></tr><tr class="ok"><td>Parah</td><td>96</td><td>96</td><td>0</td></tr><tr class="ok"><td>Taharot</td><td>92</td><td>92</td><td>0</td></tr><tr class="ok"><td>Mikvaot</td><td>71</td><td>71</td><td>0</td></tr><tr class="ok"><td>Niddah</td><td>79</td><td>79</td><td>0</td></tr><tr class="ok"><td>Makhshirin</td><td>54</td><td>54</td><td>0</td></tr><tr class="ok"><td>Zavim</td><td>32</td><td>32</td><td>0</td></tr><tr class="ok"><td>Tevul_Yom</td><td>26</td><td>26</td><td>0</td></tr><tr class="ok"><td>Yadayim</td><td>22</td><td>22</td><td>0</td></tr><tr class="ok"><td>Oktzin</td><td>28</td><td>28</td><td>0</td></tr>
+</table>
+
+
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+{
+  "accept": {
+    "טבי": {
+      "kind": "person",
+      "slug": "tavi",
+      "variants": [
+        "טָבִי"
+      ],
+      "refs": [
+        "brachot 2:7"
+      ],
+      "type": "named-layperson",
+      "names": {
+        "he": "טָבִי"
+      }
+    },
+    "ישראל": {
+      "kind": "place",
+      "slug": "yisrael",
+      "variants": [
+        "יִשְׂרָאֵל"
+      ],
+      "refs": [
+        "brachot 4:4",
+        "brachot 7:3",
+        "brachot 9:1"
+      ],
+      "type": "settlement",
+      "names": {
+        "he": "יִשְׂרָאֵל"
+      }
+    },
+    "בית קדש הקדשים": {
+      "kind": "place",
+      "slug": "beit-kodesh-hakadashim",
+      "variants": [
+        "בֵּית קֹדֶשׁ הַקָּדָשִׁים"
+      ],
+      "refs": [
+        "brachot 4:5",
+        "brachot 4:6"
+      ],
+      "type": "settlement",
+      "names": {
+        "he": "בֵּית קֹדֶשׁ הַקָּדָשִׁים"
+      }
+    },
+    "גפן": {
+      "kind": "plant",
+      "slug": "gefen",
+      "variants": [
+        "גָּפֶן"
+      ],
+      "refs": [
+        "brachot 6:1"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "גָּפֶן"
+      }
+    },
+    "תאנים": {
+      "kind": "plant",
+      "slug": "teenim",
+      "variants": [
+        "תְּאֵנִים"
+      ],
+      "refs": [
+        "brachot 6:8"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "תְּאֵנִים"
+      }
+    },
+    "ענבים": {
+      "kind": "plant",
+      "slug": "anavim",
+      "variants": [
+        "עֲנָבִים"
+      ],
+      "refs": [
+        "brachot 6:8"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "עֲנָבִים"
+      }
+    },
+    "רמונים": {
+      "kind": "plant",
+      "slug": "rimonim",
+      "variants": [
+        "רִמּוֹנִים"
+      ],
+      "refs": [
+        "brachot 6:8"
+      ],
+      "term_type": "species",
+      "term": {
+        "he": "רִמּוֹנִים"
+      }
+    },
+    "הר הבית": {
+      "kind": "place",
+      "slug": "har-habayit",
+      "variants": [
+        "הַר הַבַּיִת"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "type": "settlement",
+      "names": {
+        "he": "הַר הַבַּיִת"
+      }
+    },
+    "בית לחם": {
+      "kind": "place",
+      "slug": "beit-lechem",
+      "variants": [
+        "בֵּית לֶחֶם"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "type": "settlement",
+      "names": {
+        "he": "בֵּית לֶחֶם"
+      }
+    },
+    "רבי נתן": {
+      "kind": "person",
+      "slug": "rabbi-natan",
+      "variants": [
+        "רַבִּי נָתָן"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבִּי נָתָן"
+      }
+    }
+  },
+  "reject": {
+    "המקדש": {
+      "form": "הַמִּקְדָּשׁ",
+      "kind": "place",
+      "scope": "global"
+    }
+  },
+  "rules": {}
+}

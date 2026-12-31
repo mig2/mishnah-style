@@ -1,0 +1,1078 @@
+{
+  "run": {
+    "mode": "llm",
+    "counts": {
+      "mishnayot": 41,
+      "known": 4,
+      "new": 34,
+      "ambiguous": 0,
+      "suppressed": 0
+    }
+  },
+  "mishnayot": [
+    {
+      "ref": "brachot 1:1",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        },
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 1:2",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        },
+        {
+          "form": "רַבִּי יְהוֹשֻׁעַ",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהושע"
+        },
+        {
+          "form": "כַרְתִּי",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "כרתי"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 1:3",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵּית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        },
+        {
+          "form": "רַבִּי טַרְפוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי טרפון"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 1:5",
+      "detected": [
+        {
+          "form": "רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אלעזר בן עזריה"
+        },
+        {
+          "form": "בֶּן זוֹמָא",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בן זומא"
+        },
+        {
+          "form": "מִצְרַיִם",
+          "kind": "place",
+          "status": "new",
+          "proposal": "מצרים"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 2:1",
+      "detected": [
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        },
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 2:2",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        },
+        {
+          "form": "רַבִּי יְהוֹשֻׁעַ בֶּן קָרְחָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהושע בן קרחה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 2:3",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        },
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 2:5",
+      "detected": [
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 2:7",
+      "detected": [
+        {
+          "form": "טָבִי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "טבי"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 2:8",
+      "detected": [
+        {
+          "form": "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן שמעון בן גמליאל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 3:4",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 3:6",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:1",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:2",
+      "detected": [
+        {
+          "form": "רַבִּי נְחוּנְיָא בֶּן הַקָּנָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי נחוניא בן הקנה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:3",
+      "detected": [
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        },
+        {
+          "form": "רַבִּי יְהוֹשֻׁעַ",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהושע"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:4",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        },
+        {
+          "form": "רַבִּי יְהוֹשֻׁעַ",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהושע"
+        },
+        {
+          "form": "יִשְׂרָאֵל",
+          "kind": "place",
+          "status": "new",
+          "proposal": "ישראל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:5",
+      "detected": [
+        {
+          "form": "בֵּית קֹדֶשׁ הַקָּדָשִׁים",
+          "kind": "place",
+          "status": "new",
+          "proposal": "בית קדש הקדשים"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:6",
+      "detected": [
+        {
+          "form": "בֵּית קֹדֶשׁ הַקָּדָשִׁים",
+          "kind": "place",
+          "status": "new",
+          "proposal": "בית קדש הקדשים"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 4:7",
+      "detected": [
+        {
+          "form": "רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אלעזר בן עזריה"
+        },
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 5:2",
+      "detected": [
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        },
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 5:5",
+      "detected": [
+        {
+          "form": "רַבִּי חֲנִינָא בֶן דּוֹסָא",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי חנינא בן דוסא"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 6:1",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        },
+        {
+          "form": "יַּיִן",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "הן"
+        },
+        {
+          "form": "גָּפֶן",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "גפן"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 6:3",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 6:4",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 6:5",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 6:8",
+      "detected": [
+        {
+          "form": "תְּאֵנִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "תאנים"
+        },
+        {
+          "form": "עֲנָבִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "ענבים"
+        },
+        {
+          "form": "רִמּוֹנִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "רמונים"
+        },
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        },
+        {
+          "form": "רַבִּי טַרְפוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי טרפון"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 6:9",
+      "detected": [
+        {
+          "form": "רַבִּי טַרְפוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי טרפון"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 7:2",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 7:3",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי הַגְּלִילִי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי הגלילי"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        },
+        {
+          "form": "רַבִּי יִשְׁמָעֵאל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי ישמעאל"
+        },
+        {
+          "form": "יִשְׂרָאֵל",
+          "kind": "place",
+          "status": "new",
+          "proposal": "ישראל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 7:5",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:1",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵּית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:2",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵּית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:3",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:4",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:5",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:7",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 8:8",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 9:1",
+      "detected": [
+        {
+          "form": "יִשְׂרָאֵל",
+          "kind": "place",
+          "status": "new",
+          "proposal": "ישראל"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 9:2",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 9:4",
+      "detected": [
+        {
+          "form": "בֶּן עַזַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בן עזאי"
+        }
+      ]
+    },
+    {
+      "ref": "brachot 9:5",
+      "detected": [
+        {
+          "form": "בֵּית קָדְשֵׁי הַקָּדָשִׁים",
+          "kind": "place",
+          "status": "new",
+          "proposal": "בית קדשי הקדשים"
+        },
+        {
+          "form": "הַר הַבַּיִת",
+          "kind": "place",
+          "status": "new",
+          "proposal": "הר הבית"
+        },
+        {
+          "form": "הַמִּקְדָּשׁ",
+          "kind": "place",
+          "status": "new",
+          "proposal": "המקדש"
+        },
+        {
+          "form": "בֵּית לֶחֶם",
+          "kind": "place",
+          "status": "new",
+          "proposal": "בית לחם"
+        },
+        {
+          "form": "בֹעַז",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בעז"
+        },
+        {
+          "form": "רַבִּי נָתָן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי נתן"
+        }
+      ]
+    }
+  ],
+  "proposals": {
+    "רבי אליעזר": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי אֱלִיעֶזֶר"
+      ],
+      "refs": [
+        "brachot 1:1",
+        "brachot 1:2",
+        "brachot 4:4",
+        "brachot 5:2",
+        "brachot 7:5"
+      ],
+      "suggested_slug": null
+    },
+    "רבן גמליאל": {
+      "kind": "person",
+      "forms": [
+        "רַבָּן גַּמְלִיאֵל"
+      ],
+      "refs": [
+        "brachot 1:1",
+        "brachot 2:5",
+        "brachot 4:3",
+        "brachot 6:8"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהושע": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוֹשֻׁעַ"
+      ],
+      "refs": [
+        "brachot 1:2",
+        "brachot 4:3",
+        "brachot 4:4"
+      ],
+      "suggested_slug": null
+    },
+    "כרתי": {
+      "kind": "plant",
+      "forms": [
+        "כַרְתִּי"
+      ],
+      "refs": [
+        "brachot 1:2"
+      ],
+      "suggested_slug": null
+    },
+    "בית שמאי": {
+      "kind": "person",
+      "forms": [
+        "בֵּית שַׁמַּאי"
+      ],
+      "refs": [
+        "brachot 1:3",
+        "brachot 6:5",
+        "brachot 8:1",
+        "brachot 8:2",
+        "brachot 8:3",
+        "brachot 8:4",
+        "brachot 8:5",
+        "brachot 8:7",
+        "brachot 8:8"
+      ],
+      "suggested_slug": null
+    },
+    "בית הלל": {
+      "kind": "person",
+      "forms": [
+        "בֵּית הִלֵּל",
+        "בֵית הִלֵּל"
+      ],
+      "refs": [
+        "brachot 1:3",
+        "brachot 8:1",
+        "brachot 8:2",
+        "brachot 8:3",
+        "brachot 8:4",
+        "brachot 8:5",
+        "brachot 8:7",
+        "brachot 8:8"
+      ],
+      "suggested_slug": null
+    },
+    "רבי טרפון": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי טַרְפוֹן"
+      ],
+      "refs": [
+        "brachot 1:3",
+        "brachot 6:8",
+        "brachot 6:9"
+      ],
+      "suggested_slug": null
+    },
+    "רבי אלעזר בן עזריה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי אֶלְעָזָר בֶּן עֲזַרְיָה"
+      ],
+      "refs": [
+        "brachot 1:5",
+        "brachot 4:7"
+      ],
+      "suggested_slug": null
+    },
+    "בן זומא": {
+      "kind": "person",
+      "forms": [
+        "בֶּן זוֹמָא"
+      ],
+      "refs": [
+        "brachot 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "מצרים": {
+      "kind": "place",
+      "forms": [
+        "מִצְרַיִם"
+      ],
+      "refs": [
+        "brachot 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "רבי מאיר": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי מֵאִיר"
+      ],
+      "refs": [
+        "brachot 2:1"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהודה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוּדָה"
+      ],
+      "refs": [
+        "brachot 2:1",
+        "brachot 2:2",
+        "brachot 2:3",
+        "brachot 3:4",
+        "brachot 3:6",
+        "brachot 4:1",
+        "brachot 4:7",
+        "brachot 6:1",
+        "brachot 6:3",
+        "brachot 6:4",
+        "brachot 7:2",
+        "brachot 9:2"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהושע בן קרחה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוֹשֻׁעַ בֶּן קָרְחָה"
+      ],
+      "refs": [
+        "brachot 2:2"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יוסי": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יוֹסֵי"
+      ],
+      "refs": [
+        "brachot 2:3"
+      ],
+      "suggested_slug": null
+    },
+    "טבי": {
+      "kind": "person",
+      "forms": [
+        "טָבִי"
+      ],
+      "refs": [
+        "brachot 2:7"
+      ],
+      "suggested_slug": null
+    },
+    "רבן שמעון בן גמליאל": {
+      "kind": "person",
+      "forms": [
+        "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל"
+      ],
+      "refs": [
+        "brachot 2:8"
+      ],
+      "suggested_slug": null
+    },
+    "רבי נחוניא בן הקנה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי נְחוּנְיָא בֶּן הַקָּנָה"
+      ],
+      "refs": [
+        "brachot 4:2"
+      ],
+      "suggested_slug": null
+    },
+    "ישראל": {
+      "kind": "place",
+      "forms": [
+        "יִשְׂרָאֵל"
+      ],
+      "refs": [
+        "brachot 4:4",
+        "brachot 7:3",
+        "brachot 9:1"
+      ],
+      "suggested_slug": null
+    },
+    "בית קדש הקדשים": {
+      "kind": "place",
+      "forms": [
+        "בֵּית קֹדֶשׁ הַקָּדָשִׁים"
+      ],
+      "refs": [
+        "brachot 4:5",
+        "brachot 4:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי חנינא בן דוסא": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי חֲנִינָא בֶן דּוֹסָא"
+      ],
+      "refs": [
+        "brachot 5:5"
+      ],
+      "suggested_slug": null
+    },
+    "הן": {
+      "kind": "plant",
+      "forms": [
+        "יַּיִן"
+      ],
+      "refs": [
+        "brachot 6:1"
+      ],
+      "suggested_slug": null
+    },
+    "גפן": {
+      "kind": "plant",
+      "forms": [
+        "גָּפֶן"
+      ],
+      "refs": [
+        "brachot 6:1"
+      ],
+      "suggested_slug": null
+    },
+    "תאנים": {
+      "kind": "plant",
+      "forms": [
+        "תְּאֵנִים"
+      ],
+      "refs": [
+        "brachot 6:8"
+      ],
+      "suggested_slug": null
+    },
+    "ענבים": {
+      "kind": "plant",
+      "forms": [
+        "עֲנָבִים"
+      ],
+      "refs": [
+        "brachot 6:8"
+      ],
+      "suggested_slug": null
+    },
+    "רמונים": {
+      "kind": "plant",
+      "forms": [
+        "רִמּוֹנִים"
+      ],
+      "refs": [
+        "brachot 6:8"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יוסי הגלילי": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יוֹסֵי הַגְּלִילִי"
+      ],
+      "refs": [
+        "brachot 7:3"
+      ],
+      "suggested_slug": null
+    },
+    "רבי ישמעאל": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יִשְׁמָעֵאל"
+      ],
+      "refs": [
+        "brachot 7:3"
+      ],
+      "suggested_slug": null
+    },
+    "בן עזאי": {
+      "kind": "person",
+      "forms": [
+        "בֶּן עַזַּאי"
+      ],
+      "refs": [
+        "brachot 9:4"
+      ],
+      "suggested_slug": null
+    },
+    "בית קדשי הקדשים": {
+      "kind": "place",
+      "forms": [
+        "בֵּית קָדְשֵׁי הַקָּדָשִׁים"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "suggested_slug": null
+    },
+    "הר הבית": {
+      "kind": "place",
+      "forms": [
+        "הַר הַבַּיִת"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "suggested_slug": null
+    },
+    "המקדש": {
+      "kind": "place",
+      "forms": [
+        "הַמִּקְדָּשׁ"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "suggested_slug": null
+    },
+    "בית לחם": {
+      "kind": "place",
+      "forms": [
+        "בֵּית לֶחֶם"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "suggested_slug": null
+    },
+    "בעז": {
+      "kind": "person",
+      "forms": [
+        "בֹעַז"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "suggested_slug": null
+    },
+    "רבי נתן": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי נָתָן"
+      ],
+      "refs": [
+        "brachot 9:5"
+      ],
+      "suggested_slug": null
+    }
+  },
+  "ambiguous": []
+}

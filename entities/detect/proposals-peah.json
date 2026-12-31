@@ -1,0 +1,1588 @@
+{
+  "run": {
+    "mode": "llm",
+    "counts": {
+      "mishnayot": 47,
+      "known": 9,
+      "new": 59,
+      "ambiguous": 0,
+      "suppressed": 0
+    }
+  },
+  "mishnayot": [
+    {
+      "ref": "peah 1:3",
+      "detected": [
+        {
+          "form": "רַבִּי שִׁמְעוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי שמעון"
+        },
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 1:4",
+      "detected": [
+        {
+          "form": "הַתְּבוּאָה",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "התבואה"
+        },
+        {
+          "form": "הַקִּטְנִיּוֹת",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "הקטניות"
+        }
+      ]
+    },
+    {
+      "ref": "peah 1:5",
+      "detected": [
+        {
+          "form": "אוֹג",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "אוג"
+        },
+        {
+          "form": "חָרוּבִין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "חרובין"
+        },
+        {
+          "form": "אֱגוֹזִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "אגוזים"
+        },
+        {
+          "form": "שְׁקֵדִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "שקדים"
+        },
+        {
+          "form": "גְּפָנִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "גפנים"
+        },
+        {
+          "form": "רִמּוֹנִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "רמונים"
+        },
+        {
+          "form": "זֵיתִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זיתים"
+        },
+        {
+          "form": "תְּמָרִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "תמרים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 1:6",
+      "detected": [
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        }
+      ]
+    },
+    {
+      "ref": "peah 2:1",
+      "detected": [
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 2:2",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 2:4",
+      "detected": [
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        },
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר בְּרַבִּי צָדוֹק",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר ברבי צדוק"
+        },
+        {
+          "form": "זֵיתִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זיתים"
+        },
+        {
+          "form": "חָרוּבִין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "חרובין"
+        }
+      ]
+    },
+    {
+      "ref": "peah 2:5",
+      "detected": [
+        {
+          "form": "חִטִּין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "חטין"
+        }
+      ]
+    },
+    {
+      "ref": "peah 2:6",
+      "detected": [
+        {
+          "form": "רַבִּי שִׁמְעוֹן אִישׁ הַמִּצְפָּה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי שמעון איש המצפה"
+        },
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        },
+        {
+          "form": "נַחוּם הַלַּבְלָר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "נחום הלבלר"
+        },
+        {
+          "form": "רַבִּי מְיָאשָׁא",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מיאשא"
+        },
+        {
+          "form": "משֶׁה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "משה"
+        },
+        {
+          "form": "הַמִּצְפָּה",
+          "kind": "place",
+          "status": "new",
+          "proposal": "המצפה"
+        },
+        {
+          "form": "לִשְׁכַּת הַגָּזִית",
+          "kind": "place",
+          "status": "new",
+          "proposal": "לשכת הגזית"
+        },
+        {
+          "form": "סִּינַי",
+          "kind": "place",
+          "status": "new",
+          "proposal": "סיני"
+        },
+        {
+          "form": "חִטִּין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "חטין"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:1",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵּית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        },
+        {
+          "form": "זֵּיתִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זיתים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:2",
+      "detected": [
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        },
+        {
+          "form": "שֶׁבֶת",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "שבת"
+        },
+        {
+          "form": "חַרְדָּל",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "חרדל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:3",
+      "detected": [
+        {
+          "form": "בְּצָלִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "בצלים"
+        },
+        {
+          "form": "אֲפוּנִין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "אפונין"
+        },
+        {
+          "form": "כֶּרֶם",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "כרם"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:4",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        },
+        {
+          "form": "בְּצָלִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "בצלים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:5",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:6",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        },
+        {
+          "form": "רַבִּי יְהוֹשֻׁעַ",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהושע"
+        },
+        {
+          "form": "רַבִּי טַרְפוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי טרפון"
+        },
+        {
+          "form": "רַבִּי יְהוּדָה בֶן בְּתֵירָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה בן בתירה"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:7",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        }
+      ]
+    },
+    {
+      "ref": "peah 3:8",
+      "detected": [
+        {
+          "form": "רַבִּי שִׁמְעוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי שמעון"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:1",
+      "detected": [
+        {
+          "form": "רַבִּי שִׁמְעוֹן",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי שמעון"
+        },
+        {
+          "form": "דָלִית",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "דלית"
+        },
+        {
+          "form": "דֶקֶל",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "דקל"
+        },
+        {
+          "form": "אֱגוֹזִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "אגוזים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:2",
+      "detected": [
+        {
+          "form": "דָלִית",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "דלית"
+        },
+        {
+          "form": "דֶקֶל",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "דקל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:5",
+      "detected": [
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        },
+        {
+          "form": "בֵּית נָמֵר",
+          "kind": "place",
+          "status": "new",
+          "proposal": "בית נמר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:6",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:9",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:10",
+      "detected": [
+        {
+          "form": "רַבִּי יִשְׁמָעֵאל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי ישמעאל"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        }
+      ]
+    },
+    {
+      "ref": "peah 4:11",
+      "detected": [
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 5:1",
+      "detected": [
+        {
+          "form": "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן שמעון בן גמליאל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 5:2",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 5:3",
+      "detected": [
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 5:4",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 5:5",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:1",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:2",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:5",
+      "detected": [
+        {
+          "form": "בֵּית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        },
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "זֵיתִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זיתים"
+        },
+        {
+          "form": "חָרוּבִין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "חרובין"
+        },
+        {
+          "form": "פִשְׁתָּן",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "פשתן"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:6",
+      "detected": [
+        {
+          "form": "רַבָּן גַּמְלִיאֵל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבן גמליאל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:7",
+      "detected": [
+        {
+          "form": "טוֹפֵחַ",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "טופח"
+        },
+        {
+          "form": "שְׂעוֹרִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "שעורים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:9",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        },
+        {
+          "form": "שׁוּם",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "שום"
+        },
+        {
+          "form": "בְּצָלִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "בצלים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 6:10",
+      "detected": [
+        {
+          "form": "הַשּׁוּם",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "השום"
+        },
+        {
+          "form": "הַבְּצָלִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "הבצלים"
+        },
+        {
+          "form": "הַלּוּף",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "הלוף"
+        },
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:1",
+      "detected": [
+        {
+          "form": "הַנְּטוֹפָה",
+          "kind": "place",
+          "status": "new",
+          "proposal": "הנטופה"
+        },
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        },
+        {
+          "form": "זַיִת",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זית"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:2",
+      "detected": [
+        {
+          "form": "נְּטוֹפָה",
+          "kind": "place",
+          "status": "new",
+          "proposal": "נטופה"
+        },
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        },
+        {
+          "form": "זַיִת",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זית"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:3",
+      "detected": [
+        {
+          "form": "גֶּפֶן",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "גפן"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:4",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:5",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        },
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:6",
+      "detected": [
+        {
+          "form": "בֵּית שַׁמַּאי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית שמאי"
+        },
+        {
+          "form": "בֵּית הִלֵּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "בית הלל"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:7",
+      "detected": [
+        {
+          "form": "רַבִּי אֱלִיעֶזֶר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי אליעזר"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        }
+      ]
+    },
+    {
+      "ref": "peah 7:8",
+      "detected": [
+        {
+          "form": "רַבִּי יוֹסֵי",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יוסי"
+        }
+      ]
+    },
+    {
+      "ref": "peah 8:1",
+      "detected": [
+        {
+          "form": "רַבִּי יְהוּדָה",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי יהודה"
+        },
+        {
+          "form": "זֵיתִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זיתים"
+        }
+      ]
+    },
+    {
+      "ref": "peah 8:3",
+      "detected": [
+        {
+          "form": "חִטִּים",
+          "kind": "plant",
+          "status": "known",
+          "slug": "chitah"
+        },
+        {
+          "form": "שְׂעוֹרָה",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "שעורה"
+        },
+        {
+          "form": "אֹרֶז",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "ארז"
+        },
+        {
+          "form": "פּוֹל",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "פול"
+        },
+        {
+          "form": "זֵיתֵי",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "זיתי"
+        }
+      ]
+    },
+    {
+      "ref": "peah 8:5",
+      "detected": [
+        {
+          "form": "רַבִּי מֵאִיר",
+          "kind": "person",
+          "status": "new",
+          "proposal": "רבי מאיר"
+        },
+        {
+          "form": "רַבִּי עֲקִיבָא",
+          "kind": "person",
+          "status": "known",
+          "slug": "akiva"
+        },
+        {
+          "form": "אַבָּא שָׁאוּל",
+          "kind": "person",
+          "status": "new",
+          "proposal": "אבא שאול"
+        },
+        {
+          "form": "חִטִּים",
+          "kind": "plant",
+          "status": "known",
+          "slug": "chitah"
+        },
+        {
+          "form": "שְׂעוֹרִים",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "שעורים"
+        },
+        {
+          "form": "כֻסְּמִין",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "כסמין"
+        },
+        {
+          "form": "גְּרוֹגָרוֹת",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "גרוגרות"
+        },
+        {
+          "form": "דְּבֵלָה",
+          "kind": "plant",
+          "status": "new",
+          "proposal": "דבלה"
+        }
+      ]
+    }
+  ],
+  "proposals": {
+    "רבי שמעון": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי שִׁמְעוֹן"
+      ],
+      "refs": [
+        "peah 1:3",
+        "peah 3:8",
+        "peah 4:1"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהודה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוּדָה"
+      ],
+      "refs": [
+        "peah 1:3",
+        "peah 2:2",
+        "peah 3:5",
+        "peah 4:6",
+        "peah 5:5",
+        "peah 6:10",
+        "peah 7:4",
+        "peah 7:5",
+        "peah 8:1"
+      ],
+      "suggested_slug": null
+    },
+    "התבואה": {
+      "kind": "plant",
+      "forms": [
+        "הַתְּבוּאָה"
+      ],
+      "refs": [
+        "peah 1:4"
+      ],
+      "suggested_slug": null
+    },
+    "הקטניות": {
+      "kind": "plant",
+      "forms": [
+        "הַקִּטְנִיּוֹת"
+      ],
+      "refs": [
+        "peah 1:4"
+      ],
+      "suggested_slug": null
+    },
+    "אוג": {
+      "kind": "plant",
+      "forms": [
+        "אוֹג"
+      ],
+      "refs": [
+        "peah 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "חרובין": {
+      "kind": "plant",
+      "forms": [
+        "חָרוּבִין"
+      ],
+      "refs": [
+        "peah 1:5",
+        "peah 2:4",
+        "peah 6:5"
+      ],
+      "suggested_slug": null
+    },
+    "אגוזים": {
+      "kind": "plant",
+      "forms": [
+        "אֱגוֹזִים"
+      ],
+      "refs": [
+        "peah 1:5",
+        "peah 4:1"
+      ],
+      "suggested_slug": null
+    },
+    "שקדים": {
+      "kind": "plant",
+      "forms": [
+        "שְׁקֵדִים"
+      ],
+      "refs": [
+        "peah 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "גפנים": {
+      "kind": "plant",
+      "forms": [
+        "גְּפָנִים"
+      ],
+      "refs": [
+        "peah 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "רמונים": {
+      "kind": "plant",
+      "forms": [
+        "רִמּוֹנִים"
+      ],
+      "refs": [
+        "peah 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "זיתים": {
+      "kind": "plant",
+      "forms": [
+        "זֵיתִים",
+        "זֵּיתִים"
+      ],
+      "refs": [
+        "peah 1:5",
+        "peah 2:4",
+        "peah 3:1",
+        "peah 6:5",
+        "peah 8:1"
+      ],
+      "suggested_slug": null
+    },
+    "תמרים": {
+      "kind": "plant",
+      "forms": [
+        "תְּמָרִים"
+      ],
+      "refs": [
+        "peah 1:5"
+      ],
+      "suggested_slug": null
+    },
+    "רבי מאיר": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי מֵאִיר"
+      ],
+      "refs": [
+        "peah 2:1",
+        "peah 4:11",
+        "peah 5:3",
+        "peah 7:2",
+        "peah 7:5",
+        "peah 8:5"
+      ],
+      "suggested_slug": null
+    },
+    "רבן גמליאל": {
+      "kind": "person",
+      "forms": [
+        "רַבָּן גַּמְלִיאֵל"
+      ],
+      "refs": [
+        "peah 2:4",
+        "peah 2:6",
+        "peah 4:5",
+        "peah 6:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי אליעזר ברבי צדוק": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי אֱלִיעֶזֶר בְּרַבִּי צָדוֹק"
+      ],
+      "refs": [
+        "peah 2:4"
+      ],
+      "suggested_slug": null
+    },
+    "חטין": {
+      "kind": "plant",
+      "forms": [
+        "חִטִּין"
+      ],
+      "refs": [
+        "peah 2:5",
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי שמעון איש המצפה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי שִׁמְעוֹן אִישׁ הַמִּצְפָּה"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "נחום הלבלר": {
+      "kind": "person",
+      "forms": [
+        "נַחוּם הַלַּבְלָר"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי מיאשא": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי מְיָאשָׁא"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "משה": {
+      "kind": "person",
+      "forms": [
+        "משֶׁה"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "המצפה": {
+      "kind": "place",
+      "forms": [
+        "הַמִּצְפָּה"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "לשכת הגזית": {
+      "kind": "place",
+      "forms": [
+        "לִשְׁכַּת הַגָּזִית"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "סיני": {
+      "kind": "place",
+      "forms": [
+        "סִּינַי"
+      ],
+      "refs": [
+        "peah 2:6"
+      ],
+      "suggested_slug": null
+    },
+    "בית שמאי": {
+      "kind": "person",
+      "forms": [
+        "בֵּית שַׁמַּאי"
+      ],
+      "refs": [
+        "peah 3:1",
+        "peah 6:1",
+        "peah 6:2",
+        "peah 6:5",
+        "peah 7:6"
+      ],
+      "suggested_slug": null
+    },
+    "בית הלל": {
+      "kind": "person",
+      "forms": [
+        "בֵּית הִלֵּל",
+        "בֵית הִלֵּל"
+      ],
+      "refs": [
+        "peah 3:1",
+        "peah 6:1",
+        "peah 6:2",
+        "peah 6:5",
+        "peah 7:6"
+      ],
+      "suggested_slug": null
+    },
+    "שבת": {
+      "kind": "plant",
+      "forms": [
+        "שֶׁבֶת"
+      ],
+      "refs": [
+        "peah 3:2"
+      ],
+      "suggested_slug": null
+    },
+    "חרדל": {
+      "kind": "plant",
+      "forms": [
+        "חַרְדָּל"
+      ],
+      "refs": [
+        "peah 3:2"
+      ],
+      "suggested_slug": null
+    },
+    "בצלים": {
+      "kind": "plant",
+      "forms": [
+        "בְּצָלִים"
+      ],
+      "refs": [
+        "peah 3:3",
+        "peah 3:4",
+        "peah 6:9"
+      ],
+      "suggested_slug": null
+    },
+    "אפונין": {
+      "kind": "plant",
+      "forms": [
+        "אֲפוּנִין"
+      ],
+      "refs": [
+        "peah 3:3"
+      ],
+      "suggested_slug": null
+    },
+    "כרם": {
+      "kind": "plant",
+      "forms": [
+        "כֶּרֶם"
+      ],
+      "refs": [
+        "peah 3:3"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יוסי": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יוֹסֵי"
+      ],
+      "refs": [
+        "peah 3:4",
+        "peah 3:7",
+        "peah 6:9",
+        "peah 7:1",
+        "peah 7:8"
+      ],
+      "suggested_slug": null
+    },
+    "רבי אליעזר": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי אֱלִיעֶזֶר"
+      ],
+      "refs": [
+        "peah 3:6",
+        "peah 4:9",
+        "peah 5:2",
+        "peah 5:4",
+        "peah 7:7"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהושע": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוֹשֻׁעַ"
+      ],
+      "refs": [
+        "peah 3:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי טרפון": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי טַרְפוֹן"
+      ],
+      "refs": [
+        "peah 3:6"
+      ],
+      "suggested_slug": null
+    },
+    "רבי יהודה בן בתירה": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יְהוּדָה בֶן בְּתֵירָה"
+      ],
+      "refs": [
+        "peah 3:6"
+      ],
+      "suggested_slug": null
+    },
+    "דלית": {
+      "kind": "plant",
+      "forms": [
+        "דָלִית"
+      ],
+      "refs": [
+        "peah 4:1",
+        "peah 4:2"
+      ],
+      "suggested_slug": null
+    },
+    "דקל": {
+      "kind": "plant",
+      "forms": [
+        "דֶקֶל"
+      ],
+      "refs": [
+        "peah 4:1",
+        "peah 4:2"
+      ],
+      "suggested_slug": null
+    },
+    "בית נמר": {
+      "kind": "place",
+      "forms": [
+        "בֵּית נָמֵר"
+      ],
+      "refs": [
+        "peah 4:5"
+      ],
+      "suggested_slug": null
+    },
+    "רבי ישמעאל": {
+      "kind": "person",
+      "forms": [
+        "רַבִּי יִשְׁמָעֵאל"
+      ],
+      "refs": [
+        "peah 4:10"
+      ],
+      "suggested_slug": null
+    },
+    "רבן שמעון בן גמליאל": {
+      "kind": "person",
+      "forms": [
+        "רַבָּן שִׁמְעוֹן בֶּן גַּמְלִיאֵל"
+      ],
+      "refs": [
+        "peah 5:1"
+      ],
+      "suggested_slug": null
+    },
+    "פשתן": {
+      "kind": "plant",
+      "forms": [
+        "פִשְׁתָּן"
+      ],
+      "refs": [
+        "peah 6:5"
+      ],
+      "suggested_slug": null
+    },
+    "טופח": {
+      "kind": "plant",
+      "forms": [
+        "טוֹפֵחַ"
+      ],
+      "refs": [
+        "peah 6:7"
+      ],
+      "suggested_slug": null
+    },
+    "שעורים": {
+      "kind": "plant",
+      "forms": [
+        "שְׂעוֹרִים"
+      ],
+      "refs": [
+        "peah 6:7",
+        "peah 8:5"
+      ],
+      "suggested_slug": null
+    },
+    "שום": {
+      "kind": "plant",
+      "forms": [
+        "שׁוּם"
+      ],
+      "refs": [
+        "peah 6:9"
+      ],
+      "suggested_slug": null
+    },
+    "השום": {
+      "kind": "plant",
+      "forms": [
+        "הַשּׁוּם"
+      ],
+      "refs": [
+        "peah 6:10"
+      ],
+      "suggested_slug": null
+    },
+    "הבצלים": {
+      "kind": "plant",
+      "forms": [
+        "הַבְּצָלִים"
+      ],
+      "refs": [
+        "peah 6:10"
+      ],
+      "suggested_slug": null
+    },
+    "הלוף": {
+      "kind": "plant",
+      "forms": [
+        "הַלּוּף"
+      ],
+      "refs": [
+        "peah 6:10"
+      ],
+      "suggested_slug": null
+    },
+    "הנטופה": {
+      "kind": "place",
+      "forms": [
+        "הַנְּטוֹפָה"
+      ],
+      "refs": [
+        "peah 7:1"
+      ],
+      "suggested_slug": null
+    },
+    "זית": {
+      "kind": "plant",
+      "forms": [
+        "זַיִת"
+      ],
+      "refs": [
+        "peah 7:1",
+        "peah 7:2"
+      ],
+      "suggested_slug": null
+    },
+    "נטופה": {
+      "kind": "place",
+      "forms": [
+        "נְּטוֹפָה"
+      ],
+      "refs": [
+        "peah 7:2"
+      ],
+      "suggested_slug": null
+    },
+    "גפן": {
+      "kind": "plant",
+      "forms": [
+        "גֶּפֶן"
+      ],
+      "refs": [
+        "peah 7:3"
+      ],
+      "suggested_slug": null
+    },
+    "שעורה": {
+      "kind": "plant",
+      "forms": [
+        "שְׂעוֹרָה"
+      ],
+      "refs": [
+        "peah 8:3"
+      ],
+      "suggested_slug": null
+    },
+    "ארז": {
+      "kind": "plant",
+      "forms": [
+        "אֹרֶז"
+      ],
+      "refs": [
+        "peah 8:3"
+      ],
+      "suggested_slug": null
+    },
+    "פול": {
+      "kind": "plant",
+      "forms": [
+        "פּוֹל"
+      ],
+      "refs": [
+        "peah 8:3"
+      ],
+      "suggested_slug": null
+    },
+    "זיתי": {
+      "kind": "plant",
+      "forms": [
+        "זֵיתֵי"
+      ],
+      "refs": [
+        "peah 8:3"
+      ],
+      "suggested_slug": null
+    },
+    "אבא שאול": {
+      "kind": "person",
+      "forms": [
+        "אַבָּא שָׁאוּל"
+      ],
+      "refs": [
+        "peah 8:5"
+      ],
+      "suggested_slug": null
+    },
+    "כסמין": {
+      "kind": "plant",
+      "forms": [
+        "כֻסְּמִין"
+      ],
+      "refs": [
+        "peah 8:5"
+      ],
+      "suggested_slug": null
+    },
+    "גרוגרות": {
+      "kind": "plant",
+      "forms": [
+        "גְּרוֹגָרוֹת"
+      ],
+      "refs": [
+        "peah 8:5"
+      ],
+      "suggested_slug": null
+    },
+    "דבלה": {
+      "kind": "plant",
+      "forms": [
+        "דְּבֵלָה"
+      ],
+      "refs": [
+        "peah 8:5"
+      ],
+      "suggested_slug": null
+    }
+  },
+  "ambiguous": []
+}

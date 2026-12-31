@@ -1,0 +1,69 @@
+{
+  "accept": {
+    "בן עזאי": {
+      "kind": "person",
+      "slug": "ben-azai",
+      "variants": [
+        "בֶּן עַזַּאי"
+      ],
+      "refs": [
+        "kinnim 2:5",
+        "kinnim 3:6"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "בֶּן עַזַּאי"
+      }
+    },
+    "רבי יוסי": {
+      "kind": "person",
+      "slug": "rabbi-yossi",
+      "variants": [
+        "רַבִּי יוֹסֵי"
+      ],
+      "refs": [
+        "kinnim 1:4"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבִּי יוֹסֵי"
+      }
+    },
+    "רבי יהושע": {
+      "kind": "person",
+      "slug": "rabbi-yehoshua",
+      "variants": [
+        "רַבִּי יְהוֹשֻׁעַ"
+      ],
+      "refs": [
+        "kinnim 3:6"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבִּי יְהוֹשֻׁעַ"
+      }
+    },
+    "רבי שמעון בן עקשיא": {
+      "kind": "person",
+      "slug": "rabbi-shimon-ben-akashya",
+      "variants": [
+        "רַבִּי שִׁמְעוֹן בֶּן עֲקַשְׁיָא"
+      ],
+      "refs": [
+        "kinnim 3:6"
+      ],
+      "type": "tanna",
+      "names": {
+        "he": "רַבִּי שִׁמְעוֹן בֶּן עֲקַשְׁיָא"
+      }
+    }
+  },
+  "reject": {
+    "ויש אומרים": {
+      "form": "וְיֵשׁ אוֹמְרִים",
+      "kind": "person",
+      "scope": "global"
+    }
+  },
+  "rules": {}
+}
